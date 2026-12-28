@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSH Study Tree — Branch conversations in DeepSeek Harness | duroey</title>
+<meta name="description" content="How I use dsh-study-tree to explore a question in a new DeepSeek Harness session and return to the passage where it came up.">
+<meta name="author" content="duroey">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#fbfcfd">
+<link rel="canonical" href="https://duroey.github.io/dsh-study-tree/">
+<link rel="alternate" hreflang="en" href="https://duroey.github.io/dsh-study-tree/">
+<link rel="alternate" hreflang="zh-CN" href="https://duroey.github.io/zh/dsh-study-tree/">
+<link rel="alternate" hreflang="x-default" href="https://duroey.github.io/dsh-study-tree/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://duroey.github.io/dsh-study-tree/">
+<meta property="og:title" content="DSH Study Tree — Branch conversations in DeepSeek Harness | duroey">
+<meta property="og:description" content="How I use dsh-study-tree to explore a question in a new DeepSeek Harness session and return to the passage where it came up.">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="duroey">
+<meta property="og:image" content="https://duroey.github.io/assets/cover.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+<link rel="preload" href="/assets/dm-sans.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://duroey.github.io/dsh-study-tree/", "inLanguage": "en", "name": "DSH Study Tree — Branch conversations in DeepSeek Harness | duroey", "description": "How I use dsh-study-tree to explore a question in a new DeepSeek Harness session and return to the passage where it came up.", "author": {"@type": "Person", "@id": "https://duroey.github.io/#duroey", "name": "duroey", "url": "https://duroey.github.io/", "sameAs": ["https://github.com/duroey"], "email": "mailto:duroeyli@gmail.com", "knowsAbout": ["Personal AI agents", "Full-duplex multimodal interaction", "Agent memory", "Human–AI collaboration", "macOS development"]}, "headline": "DSH Study Tree — Branch conversations in DeepSeek Harness | duroey", "mainEntityOfPage": "https://duroey.github.io/dsh-study-tree/", "image": "https://duroey.github.io/assets/cover.png"}</script>
+</head>
+<body>
+<header class="wrap">
+<a href="/" class="wordmark"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3.2" d="M4 16v7M11 11v17M19 4v32M27 13v14M34 16v6"/></svg>duroey</a>
+<nav aria-label="Main"><a href="/#projects">Projects</a><a href="/collaboration/">Research</a><a href="#contact">Contact</a></nav>
+<div class="right"><a class="gh" href="https://github.com/duroey" aria-label="duroey on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.58.1.8-.24.8-.55v-2.18c-3.25.7-3.94-1.4-3.94-1.4-.54-1.35-1.3-1.7-1.3-1.7-1.06-.73.08-.71.08-.71 1.18.08 1.8 1.2 1.8 1.2 1.05 1.8 2.74 1.28 3.41.98.11-.76.41-1.28.75-1.57-2.6-.29-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.21-3.15-.12-.3-.52-1.49.12-3.11 0 0 .98-.31 3.22 1.2a11.1 11.1 0 0 1 5.85 0c2.24-1.51 3.22-1.2 3.22-1.2.64 1.62.24 2.81.12 3.11.75.82 1.21 1.87 1.21 3.15 0 4.5-2.74 5.49-5.35 5.78.42.37.79 1.08.79 2.18v3.21c0 .31.22.66.81.55A11.7 11.7 0 0 0 12 .6"/></svg>GitHub</a><a class="lang" href="/zh/dsh-study-tree/" lang="zh-CN"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>中文</a></div>
+</header>
+<main class="wrap"><article class="article"><div class="kicker">duroey / Project notes</div><h1>DSH Study Tree, a way back to the original question</h1><p class="first">I ask how a microphone captures sound. Two paragraphs in, I have a new question. If a recording is sampled at 48 kHz, does that say anything about the pitch of the sound?</p><p>This is why I built dsh-study-tree, an independent community plugin for DeepSeek Harness. I want to chase that question for as long as it takes, then return to the explanation of the microphone.</p><h2>Start from a passage</h2><p>I select “sampling” in a completed answer and ask a question in a new branch. DeepSeek Harness creates a session with the conversation up to that turn. I can keep talking there without adding every detour to the original discussion.</p><blockquote>“If I record a 1 kHz tone at 48 kHz, how many samples are there in one cycle?”</blockquote><p>There are 48 samples per cycle. The tone repeats 1,000 times each second, while the recorder takes 48,000 samples. I can branch again here to explore what happens when I change the pitch.</p><h2>Return to the microphone</h2><p>I pick the parent session in the tree. The return control tries to locate the passage I selected. If I have another question about sampling tomorrow, I can reopen that branch as a normal chat.</p><p>With <a href="/mytype/">MyType</a>, I can describe a task to find a conversation again. Here I already know the exact passage I want to come back to, so I can mark it while I read.</p><div class="refs"><a href="https://github.com/duroey/dsh-study-tree/blob/main/README.en.md">Code and installation</a><a href="https://github.com/duroey/dsh-study-tree/blob/main/ARCHITECTURE.md">Architecture</a><a href="https://github.com/duroey/dsh-study-tree/releases">Releases</a></div></article></main>
+<aside id="contact"><div class="wrap"><h2>What are you building?</h2><div><p>I’d like to meet people building voice interfaces, personal agents and tools for collaboration. Tell me about a problem you’re trying to solve, or send me something I can try.</p><a href="mailto:duroeyli@gmail.com">duroeyli@gmail.com</a></div></div></aside>
+<footer class="wrap"><a href="/">duroey</a><div><a href="https://github.com/duroey/duroey/blob/main/THESIS.md">Full thesis</a><a href="https://github.com/duroey">GitHub</a><a href="/zh/dsh-study-tree/">中文</a></div></footer>
+</body></html>

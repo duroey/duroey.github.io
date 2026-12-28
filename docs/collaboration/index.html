@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who should my personal agent introduce me to? | duroey</title>
+<meta name="description" content="An example of how a personal agent could discover complementary work, check an assumption and ask both people before an introduction.">
+<meta name="author" content="duroey">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#fbfcfd">
+<link rel="canonical" href="https://duroey.github.io/collaboration/">
+<link rel="alternate" hreflang="en" href="https://duroey.github.io/collaboration/">
+<link rel="alternate" hreflang="zh-CN" href="https://duroey.github.io/zh/collaboration/">
+<link rel="alternate" hreflang="x-default" href="https://duroey.github.io/collaboration/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://duroey.github.io/collaboration/">
+<meta property="og:title" content="Who should my personal agent introduce me to? | duroey">
+<meta property="og:description" content="An example of how a personal agent could discover complementary work, check an assumption and ask both people before an introduction.">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="duroey">
+<meta property="og:image" content="https://duroey.github.io/assets/cover.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+<link rel="preload" href="/assets/dm-sans.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://duroey.github.io/collaboration/", "inLanguage": "en", "name": "Who should my personal agent introduce me to? | duroey", "description": "An example of how a personal agent could discover complementary work, check an assumption and ask both people before an introduction.", "author": {"@type": "Person", "@id": "https://duroey.github.io/#duroey", "name": "duroey", "url": "https://duroey.github.io/", "sameAs": ["https://github.com/duroey"], "email": "mailto:duroeyli@gmail.com", "knowsAbout": ["Personal AI agents", "Full-duplex multimodal interaction", "Agent memory", "Human–AI collaboration", "macOS development"]}, "headline": "Who should my personal agent introduce me to? | duroey", "mainEntityOfPage": "https://duroey.github.io/collaboration/", "image": "https://duroey.github.io/assets/cover.png"}</script>
+</head>
+<body>
+<header class="wrap">
+<a href="/" class="wordmark"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3.2" d="M4 16v7M11 11v17M19 4v32M27 13v14M34 16v6"/></svg>duroey</a>
+<nav aria-label="Main"><a href="/#projects">Projects</a><a href="/collaboration/">Research</a><a href="#contact">Contact</a></nav>
+<div class="right"><a class="gh" href="https://github.com/duroey" aria-label="duroey on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.58.1.8-.24.8-.55v-2.18c-3.25.7-3.94-1.4-3.94-1.4-.54-1.35-1.3-1.7-1.3-1.7-1.06-.73.08-.71.08-.71 1.18.08 1.8 1.2 1.8 1.2 1.05 1.8 2.74 1.28 3.41.98.11-.76.41-1.28.75-1.57-2.6-.29-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.21-3.15-.12-.3-.52-1.49.12-3.11 0 0 .98-.31 3.22 1.2a11.1 11.1 0 0 1 5.85 0c2.24-1.51 3.22-1.2 3.22-1.2.64 1.62.24 2.81.12 3.11.75.82 1.21 1.87 1.21 3.15 0 4.5-2.74 5.49-5.35 5.78.42.37.79 1.08.79 2.18v3.21c0 .31.22.66.81.55A11.7 11.7 0 0 0 12 .6"/></svg>GitHub</a><a class="lang" href="/zh/collaboration/" lang="zh-CN"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>中文</a></div>
+</header>
+<main class="wrap"><article class="article"><div class="kicker">duroey / Research note</div><h1>Who should my personal agent introduce me to?</h1><p class="first">I want an introduction to tell me something I could not learn by reading two résumés side by side. What could we actually start together?</p><h2>The same work can point in opposite directions</h2><p>Imagine two people whose recent projects both involve correcting subtitles. One is building a better editor. The other spends Friday nights fixing captions by hand and wants to stop. Calling both of them “subtitle experts” loses the reason they might want to meet.</p><p>A third person might have exactly the same work history and no desire to talk about subtitles again. Before proposing an introduction, the agent needs a small piece of information that the work itself cannot supply.</p><blockquote>“If someone had a prototype, would you want to try it on your next edit?”</blockquote><p>The answer changes what the agent should do. Even a clear yes applies to a trial, with its own limits. It leaves open whether this person wants to advise a team, share footage, or take on a longer project.</p><h2>Where a personal memory helps</h2><p>I built <a href="https://github.com/duroey/duroey/blob/main/projects/second-brain.md">Second Brain</a>, a private Python and SQLite prototype for my own Codex and Claude histories. It extracts problems, attempted solutions and corrections with references to the original conversations. I test a proposed link between projects by removing each source in turn. If the same idea survives without one of them, that source may have added very little.</p><h2>A test for the introduction</h2><p>I would keep the work histories fixed and vary one fact at a time. Is the editor open to a trial? Is the builder looking for a tester or a cofounder? Did both agree to share the relevant details? Compare the decisions to ask a question, propose a meeting or stay quiet.</p><p>I would keep raw conversations local and let each person approve the summary that leaves their device. After an introduction, I would ask each person whether they chose to take a concrete next step together. This is a proposed experiment. My current prototype works across my own projects.</p><div class="refs"><a href="https://github.com/duroey/duroey/blob/main/projects/second-brain.md">Second Brain design</a><a href="https://github.com/duroey/duroey/blob/main/THESIS.md">My four-layer thesis</a><a href="/mytype/">MyType</a></div></article></main>
+<aside id="contact"><div class="wrap"><h2>What are you building?</h2><div><p>I’d like to meet people building voice interfaces, personal agents and tools for collaboration. Tell me about a problem you’re trying to solve, or send me something I can try.</p><a href="mailto:duroeyli@gmail.com">duroeyli@gmail.com</a></div></div></aside>
+<footer class="wrap"><a href="/">duroey</a><div><a href="https://github.com/duroey/duroey/blob/main/THESIS.md">Full thesis</a><a href="https://github.com/duroey">GitHub</a><a href="/zh/collaboration/">中文</a></div></footer>
+</body></html>

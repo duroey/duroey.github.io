@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSH Study Tree｜在 DeepSeek Harness 里划词创建会话分支 · duroey</title>
+<meta name="description" content="用声音采集和采样率的例子演示 dsh-study-tree 如何在 DeepSeek Harness 里从一段回答派生新对话，继续追问，再回到原文。">
+<meta name="author" content="duroey">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#fbfcfd">
+<link rel="canonical" href="https://duroey.github.io/zh/dsh-study-tree/">
+<link rel="alternate" hreflang="en" href="https://duroey.github.io/dsh-study-tree/">
+<link rel="alternate" hreflang="zh-CN" href="https://duroey.github.io/zh/dsh-study-tree/">
+<link rel="alternate" hreflang="x-default" href="https://duroey.github.io/dsh-study-tree/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://duroey.github.io/zh/dsh-study-tree/">
+<meta property="og:title" content="DSH Study Tree｜在 DeepSeek Harness 里划词创建会话分支 · duroey">
+<meta property="og:description" content="用声音采集和采样率的例子演示 dsh-study-tree 如何在 DeepSeek Harness 里从一段回答派生新对话，继续追问，再回到原文。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="duroey">
+<meta property="og:image" content="https://duroey.github.io/assets/cover.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+<link rel="preload" href="/assets/dm-sans.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://duroey.github.io/zh/dsh-study-tree/", "inLanguage": "zh-CN", "name": "DSH Study Tree｜在 DeepSeek Harness 里划词创建会话分支 · duroey", "description": "用声音采集和采样率的例子演示 dsh-study-tree 如何在 DeepSeek Harness 里从一段回答派生新对话，继续追问，再回到原文。", "author": {"@type": "Person", "@id": "https://duroey.github.io/#duroey", "name": "duroey", "url": "https://duroey.github.io/", "sameAs": ["https://github.com/duroey"], "email": "mailto:duroeyli@gmail.com", "knowsAbout": ["Personal AI agents", "Full-duplex multimodal interaction", "Agent memory", "Human–AI collaboration", "macOS development"]}, "headline": "DSH Study Tree｜在 DeepSeek Harness 里划词创建会话分支 · duroey", "mainEntityOfPage": "https://duroey.github.io/zh/dsh-study-tree/", "image": "https://duroey.github.io/assets/cover.png"}</script>
+</head>
+<body>
+<header class="wrap">
+<a href="/zh/" class="wordmark"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3.2" d="M4 16v7M11 11v17M19 4v32M27 13v14M34 16v6"/></svg>duroey</a>
+<nav aria-label="主要导航"><a href="/zh/#projects">项目</a><a href="/zh/collaboration/">研究</a><a href="#contact">联系</a></nav>
+<div class="right"><a class="gh" href="https://github.com/duroey" aria-label="duroey on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.58.1.8-.24.8-.55v-2.18c-3.25.7-3.94-1.4-3.94-1.4-.54-1.35-1.3-1.7-1.3-1.7-1.06-.73.08-.71.08-.71 1.18.08 1.8 1.2 1.8 1.2 1.05 1.8 2.74 1.28 3.41.98.11-.76.41-1.28.75-1.57-2.6-.29-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.21-3.15-.12-.3-.52-1.49.12-3.11 0 0 .98-.31 3.22 1.2a11.1 11.1 0 0 1 5.85 0c2.24-1.51 3.22-1.2 3.22-1.2.64 1.62.24 2.81.12 3.11.75.82 1.21 1.87 1.21 3.15 0 4.5-2.74 5.49-5.35 5.78.42.37.79 1.08.79 2.18v3.21c0 .31.22.66.81.55A11.7 11.7 0 0 0 12 .6"/></svg>GitHub</a><a class="lang" href="/dsh-study-tree/" lang="en"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>English</a></div>
+</header>
+<main class="wrap"><article class="article"><div class="kicker">duroey / 项目笔记</div><h1>DSH Study Tree，追问之后怎么回来？</h1><p class="first">我本来在问麦克风怎么采集声音。读到第二段，突然又想知道，录音的采样率是 48 kHz，这和我听到的声音有多高是什么关系？</p><p>我写了一个独立的 DeepSeek Harness 社区插件 dsh-study-tree。我想在这里停下来，把采样率问明白，再回到刚才读到的那一句。</p><h2>从回答里选一句话</h2><p>我在一条已经回答完的消息里选中“采样”，用新问题创建分支。子会话继承截至这一轮的上下文。我能接着问下去，原来讲麦克风的对话保留在原处。</p><blockquote>“如果录的是 1 kHz 的纯音，采样率是 48 kHz，一个周期里有几个采样点？”</blockquote><p>每个周期有 48 个采样点。一秒钟里，纯音振动 1,000 次，录音设备采样 48,000 次。从这里还能再分出去，看看改变音高会怎样。</p><h2>回到麦克风</h2><p>我在树里选回父会话，点“回到原文”，插件会尝试定位当时选中的段落。明天想继续问采样率，刚才那条分支还是一个可以直接接着聊的会话。</p><p>我用 <a href="/zh/mytype/">MyType</a> 时，可以说出一件事，再去找当时的会话。读到一个想要追问的词时，我已经知道以后想回到哪里，顺手把这个位置留下来就够了。</p><div class="refs"><a href="https://github.com/duroey/dsh-study-tree">代码与安装</a><a href="https://github.com/duroey/dsh-study-tree/blob/main/ARCHITECTURE.md">架构说明</a><a href="https://github.com/duroey/dsh-study-tree/releases">版本下载</a></div></article></main>
+<aside id="contact"><div class="wrap"><h2>你在做什么？</h2><div><p>我想认识做语音交互、个人智能体和协作工具的人。欢迎从一个正在解决的具体问题聊起，也可以直接发来一个能上手试的原型。</p><a href="mailto:duroeyli@gmail.com">duroeyli@gmail.com</a></div></div></aside>
+<footer class="wrap"><a href="/zh/">duroey</a><div><a href="https://github.com/duroey/duroey/blob/main/THESIS.zh.md">完整构想</a><a href="https://github.com/duroey">GitHub</a><a href="/dsh-study-tree/">English</a></div></footer>
+</body></html>
