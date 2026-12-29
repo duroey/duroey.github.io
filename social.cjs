@@ -1,3 +1,17 @@
-const points=require('./docs/assets/field.js')(0);
-const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#fbfcfd"/><g transform="translate(541 83) scale(1.07)">'+points.map(([x,y,r,a,c])=>'<circle fill="'+(c?'#fc5623':'#183ad4')+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill-opacity="'+a.toFixed(2)+'"/>').join('')+'</g><g font-family="Helvetica Neue,Arial,sans-serif" fill="#12182a"><text x="72" y="104" font-size="41" font-weight="bold">duroey</text><text x="70" y="282" font-size="63" letter-spacing="-2" font-weight="bold">I build tools for</text><text x="70" y="370" font-family="Georgia,serif" font-style="italic" font-size="65" fill="#203dda" letter-spacing="-2">thinking out loud.</text><text x="73" y="541" font-size="24" fill="#434d61">Voice interfaces  ·  Personal AI  ·  Collaboration</text></g></svg>';
-process.stdout.write(svg)
+// Render with the same portrait and palette as the reading view.
+const {readFileSync} = require('node:fs')
+const {join} = require('node:path')
+const photo = readFileSync(join(__dirname, 'docs/assets/duroey.jpg')).toString('base64')
+
+process.stdout.write(`<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <rect width="1200" height="630" fill="#fcfbf8"/>
+  <defs><clipPath id="portrait"><circle cx="169" cy="171" r="78"/></clipPath></defs>
+  <image x="91" y="93" width="156" height="156" clip-path="url(#portrait)" xlink:href="data:image/jpeg;base64,${photo}"/>
+  <g font-family="Georgia,serif" fill="#202520">
+    <text x="275" y="202" font-size="97" font-weight="bold" letter-spacing="-3">duroey</text>
+    <text x="96" y="352" font-size="56">Voice interfaces and personal AI</text>
+    <text x="96" y="429" font-size="47" fill="#146756">MyType, DSH Study Tree &amp; other projects</text>
+  </g>
+  <path d="M96 490H1104" stroke="#c4cec4" stroke-width="2"/>
+  <text x="96" y="553" font-size="32" font-family="sans-serif" fill="#5c675f">duroey.github.io</text>
+</svg>`)

@@ -10,7 +10,7 @@ I build tools for people who think out loud. These are notes on voice interactio
 
 ## Editing the site
 
-GitHub Pages serves the `docs/` directory of `main`. The pages are static. The English and Chinese text lives in `build.py`. Styles, the illustration, fonts, and the link preview live under `docs/assets/`.
+GitHub Pages serves the `docs/` directory of `main`. The pages are static. The English and Chinese text lives in `build.py`. Styles, the profile picture, fonts, and the link preview live under `docs/assets/`.
 
 Run these commands from the repository root with Python 3 to regenerate and check the pages, then preview them locally.
 
@@ -20,6 +20,6 @@ python3 check.py
 python3 -m http.server 8715 --bind 127.0.0.1 --directory docs
 ```
 
-Commit the edited source and generated pages together. To regenerate the link preview after changing the illustration, run `node social.cjs | rsvg-convert -o docs/assets/cover.png` with Node.js and librsvg installed. The rendered image is already included.
+Commit the edited source and generated pages together. To regenerate the link preview after updating the portrait, run `node social.cjs | rsvg-convert -o docs/assets/cover.png` with Node.js and librsvg installed. The rendered image is already included.
 
-DM Sans is bundled under the [SIL Open Font License](docs/assets/FONT-LICENSE.txt).
+The bundled fonts are [DM Sans](docs/assets/FONT-LICENSE.txt) and [Source Serif 4](docs/assets/SOURCE-SERIF-LICENSE.txt), both under the SIL Open Font License.

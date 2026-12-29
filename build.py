@@ -1,45 +1,171 @@
+"""Build the bilingual personal site with Python's standard library."""
+
+import html
+import json
+import os
 from pathlib import Path
-import os,json,html
-out=Path(__file__).resolve().parent/'docs'
-root=os.environ.get('BASE_URL','https://duroey.github.io').rstrip('/')
-gh='https://github.com/duroey'
-email='duroeyli@gmail.com'
-work=gh+'/duroey/blob/main/'
-brain=work+'projects/second-brain.md'
-mytype=gh+'/MyType'
-pages=['','mytype/','collaboration/','dsh-study-tree/']
-esc=lambda a:html.escape(str(a),quote=True)
-def svg(content,size=24,fill='none'):
-    return f'<svg aria-hidden="true" viewBox="0 0 {size} {size}" fill="{fill}" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">{content}</svg>'
-mark=svg('<path stroke-width="3.2" d="M4 16v7M11 11v17M19 4v32M27 13v14M34 16v6"/>',40)
-git='<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.58.1.8-.24.8-.55v-2.18c-3.25.7-3.94-1.4-3.94-1.4-.54-1.35-1.3-1.7-1.3-1.7-1.06-.73.08-.71.08-.71 1.18.08 1.8 1.2 1.8 1.2 1.05 1.8 2.74 1.28 3.41.98.11-.76.41-1.28.75-1.57-2.6-.29-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.21-3.15-.12-.3-.52-1.49.12-3.11 0 0 .98-.31 3.22 1.2a11.1 11.1 0 0 1 5.85 0c2.24-1.51 3.22-1.2 3.22-1.2.64 1.62.24 2.81.12 3.11.75.82 1.21 1.87 1.21 3.15 0 4.5-2.74 5.49-5.35 5.78.42.37.79 1.08.79 2.18v3.21c0 .31.22.66.81.55A11.7 11.7 0 0 0 12 .6"/></svg>'
-mail=svg('<rect x="2.2" y="4.4" width="19.6" height="15.2" rx="3"/><path d="m3 6 9 7 9-7"/>')
-globe=svg('<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/>')
-marks=[svg(f'<rect x="1" y="1" width="46" height="46" rx="13" stroke="none" fill="{bg}"/><g style="color:{color}" stroke-width="2">{d}</g>',48) for bg,color,d in [
-('#203dda','#fff','<path stroke-width="2.8" d="M12 21v6m6-12v17m6-22v28m6-21v14m6-11v7"/>'),
-('#e1e8ff','#263dbf','<path d="m10 18 14-8 14 8-14 8zM10 24l14 8 14-8M10 30l14 8 14-8"/>'),
-('#feeadf','#c54217','<rect x="13" y="12" width="22" height="24" rx="4"/><circle cx="24" cy="21" r="5"/><path d="M21 31h6M9 17h4M9 24h4M9 31h4M35 17h4M35 24h4M35 31h4"/>'),
-('#e5eee9','#18674f','<circle cx="15" cy="13" r="3.5"/><circle cx="15" cy="35" r="3.5"/><circle cx="33" cy="13" r="3.5"/><path d="M15 17v14m0-2c0-10 18 1 18-12"/>')]]
-def link(url,title):
+
+
+out = Path(__file__).resolve().parent / "docs"
+root = os.environ.get("BASE_URL", "https://duroey.github.io").rstrip("/")
+gh = "https://github.com/duroey"
+email = "duroeyli@gmail.com"
+work = gh + "/duroey/blob/main/"
+brain = work + "projects/second-brain.md"
+mytype = gh + "/MyType"
+tree = gh + "/dsh-study-tree"
+pages = ("", "mytype/", "collaboration/", "dsh-study-tree/")
+merged = "https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aduroey+-user%3Aduroey&type=pullrequests"
+esc = html.escape
+
+
+def link(url, title):
+    """Format a link while escaping both the destination and the label."""
     return f'<a href="{esc(url)}">{esc(title)}</a>'
-for zh in [False,True]:
-    def t(en,cn):return cn if zh else en
-    lang=t('en','zh-CN')
-    base=t('/','/zh/')
-    alt=t('/zh/','/')
-    thesis=work+t('THESIS.md','THESIS.zh.md')
-    mtcode=mytype+t('/blob/main/README.en.md','')
-    titles=[t('duroey — MyType, personal AI agents and multimodal interaction','duroey｜MyType、个人智能体与全双工多模态交互'),t('MyType — Find Codex and Claude Code sessions by voice on Mac | duroey','MyType｜在 Mac 上用语音找回 Codex 和 Claude Code 会话 · duroey'),t('Who should my personal agent introduce me to? | duroey','个人智能体该介绍我认识谁？｜duroey')]
-    descs=[t('I’m duroey. I build MyType for macOS and explore full-duplex multimodal interaction, verifiable agent memory and how independent builders find each other.','我是 duroey。我在做 macOS 语音工作台 MyType，研究全双工多模态交互、可验证的个人记忆，以及怎样让独立创造者找到彼此。'),t('How MyType combines dictation, audiovisual speech detection, session search and task handoff across Codex, Claude Code and Antigravity.','从语音输入到 Agent 工作台。MyType 如何结合视听聚焦听写、Codex 与 Claude Code 会话检索、原窗口直达与任务交接。'),t('An example of how a personal agent could discover complementary work, check an assumption and ask both people before an introduction.','当工作记录能揭示一个人的能力，却无法说明他还愿不愿意继续做，个人智能体该怎样确认意愿、寻找互补并促成共同创造？')]
-    titles.append(t('DSH Study Tree — Branch conversations in DeepSeek Harness | duroey','DSH Study Tree｜在 DeepSeek Harness 里划词创建会话分支 · duroey'))
-    descs.append(t('How I use dsh-study-tree to explore a question in a new DeepSeek Harness session and return to the passage where it came up.','用声音采集和采样率的例子演示 dsh-study-tree 如何在 DeepSeek Harness 里从一段回答派生新对话，继续追问，再回到原文。'))
-    def page(ind,content):
-        path=pages[ind]; loc=root+base+path
-        person={'@type':'Person','@id':root+'/#duroey','name':'duroey','url':root+'/','sameAs':[gh],'email':'mailto:'+email,'knowsAbout':['Personal AI agents','Full-duplex multimodal interaction','Agent memory','Human–AI collaboration','macOS development']}
-        schema={'@context':'https://schema.org','@type':'Article' if ind else 'ProfilePage','url':loc,'inLanguage':lang,'name':titles[ind],'description':descs[ind]}
-        if not ind: schema['mainEntity']=person
-        else: schema.update(author=person,headline=titles[ind],mainEntityOfPage=loc,image=root+'/assets/cover.png')
-        ht=f'''<!doctype html>
+
+
+def homepage(t, base, thesis):
+    """Render the introduction, work, contributions and essays in one language."""
+    writing = base + "collaboration/"
+    mytype_note = link(base + "mytype/", "MyType")
+    intro = [
+        t(
+            f"I often figure out what I mean halfway through saying it. When I type, I can spend so long editing the first sentence that I forget the second. That’s why I started working on {mytype_note}, the dictation tool I use every day on my Mac.",
+            f"我常常是说到一半，才想明白自己到底想说什么。可一打字，我就忍不住回头改第一句。等改满意了，第二句也忘了。为了能先一口气说完，我做了 {mytype_note}，一个我每天都在用的 Mac 语音输入工具。",
+        ),
+        t(
+            "Lately I’ve been exploring full-duplex voice and video. Say I’m showing an AI how to check a spreadsheet. I point to a column, then say “Wait, the one to its right.” Can it follow that correction as it works? I’d like to walk it through a task once and get back instructions someone else can follow.",
+            "最近我在研究全双工多模态交互。比如我一边指着屏幕，一边教 AI 核对两张表。它刚开始算，我改口说“等等，换右边那列”，它能跟上吗？我希望将来只要边做边讲一遍，AI 就能把这次演示整理成别人也能照着做的操作指南。",
+        ),
+        t(
+            'I’m also curious about ' + link(writing, "who an AI might introduce me to") + ". If I’ve spent a week stuck on a problem, I’d love to meet someone who solved it and could use my help with the next step.",
+            "我还在想，假如 AI 知道我这周一直卡在哪儿，能不能" + link(writing, "帮我认识一个人") + "？对方刚好解决了这个问题，而我也恰好能帮上对方的忙。",
+        ),
+    ]
+    projects = [
+        ("MyType", base + "mytype/", t(
+            "I can describe yesterday’s task out loud and jump back to the original Codex or Claude Code window.",
+            "说出昨天做的事，回到当时的 Codex 或 Claude Code 窗口接着做。")),
+        ("DSH Study Tree", base + "dsh-study-tree/", t(
+            "A DeepSeek Harness plugin for following a tangent and returning to the sentence that sparked it.",
+            "在 DeepSeek Harness 里划词追问，再回到原来那句话。")),
+        ("Second Brain", brain, t(
+            "A private prototype that connects problems across my projects and takes me back to the conversations behind each link.",
+            "从不同项目的对话里找线索，保留原文供我核实。代码暂未公开。")),
+        (t("Desk companion", "桌面伴侣"), thesis, t(
+            "An ESP32-S3 prototype with a camera, microphone and touchscreen of its own, connected to MyType.",
+            "我用 ESP32-S3 做了台桌面原型，给 MyType 接上独立的摄像头、麦克风和触摸屏。")),
+    ]
+    contributions = [
+        ("Open Skydive", "Anil-matcha/open-skydive", 765, t(
+            "I added a way to share a covered Mac window with Live without bringing it to the front.",
+            "让 Live 同时看到桌面和被遮住的 Mac 窗口，不打断前台操作。")),
+        ("DeskDive", "lymvista/DeskDive", 350, t(
+            "I wrote instructions and tests to help the model separate “See you at four” from “Does that sound too abrupt?”",
+            "改进实时模型的指令并补上测试，帮助它区分要写下的“明天四点见”和问助手的“这样说合适吗？”")),
+        ("Looped Qwen", "jasontitus/loopedqwen", 9, t(
+            "I added tensor parallelism to the project’s vLLM backend and ran Looped Qwen4-35B across four RTX 4090s.",
+            "给项目的 vLLM 后端加上张量并行支持，在四张 RTX 4090 上跑通了 Looped Qwen4-35B。")),
+    ]
+    project_rows = "".join(
+        f'<div><dt>{link(url, name)}</dt><dd>{copy}</dd></div>'
+        for name, url, copy in projects
+    )
+    pr_rows = "".join(
+        f'<div><dt><a href="https://github.com/{repo}/pull/{number}">{name} <small>#{number}</small></a></dt><dd>{copy}</dd></div>'
+        for name, repo, number, copy in contributions
+    )
+    qwen = link("https://github.com/QwenAudio/qwen-audio-agent/pull/676", "Qwen Audio Agent")
+    cpm = link("https://github.com/OpenBMB/CPM-o-Desktop/pull/17", "CPM-o-Desktop")
+    more = t(
+        f"I’ve also proposed a way to follow up on existing sessions by voice in {qwen} and to steer a running coding task in {cpm}.",
+        f"另外两项提案也和我平时用 AI 写代码有关。我想在 {qwen} 里用语音接着上次的会话聊，在 {cpm} 里随时给正在执行的编程任务追加指令。",
+    )
+    essay = t("Who should my personal agent introduce me to?", "个人智能体该介绍我认识谁？")
+    longer = t("How I got from voice input to thinking about collaboration", "从语音输入到自发协作，我为什么把这些事放在一起")
+    return f"""
+<div class="intro">
+  {''.join('<p>' + p + '</p>' for p in intro)}
+  <p class="contacts">{link(gh, 'GitHub')}{link('mailto:' + email, email)}</p>
+</div>
+<section id="projects">
+  <div class="heading">
+    <h2>{t("Things I’ve made", "我做的东西")}</h2>
+    <a class="more" href="{gh}?tab=repositories">{t("Repositories", "代码仓库")} <span aria-hidden="true">↗</span></a>
+  </div>
+  <dl>{project_rows}</dl>
+</section>
+<section id="contributions">
+  <div class="heading">
+    <h2>{t("Open source contributions", "开源贡献")}</h2>
+    <a class="more" href="{esc(merged)}">{t("Merged PRs", "已合并的 PR")} <span aria-hidden="true">↗</span></a>
+  </div>
+  <dl>{pr_rows}</dl>
+  <p class="proposals">{more}</p>
+</section>
+<section id="writing">
+  <h2>{t("Writing", "随笔")}</h2>
+  <ul class="essays">
+    <li>{link(writing, essay)}</li>
+    <li>{link(thesis, longer)}</li>
+  </ul>
+</section>
+<section id="contact">
+  <h2>{t("Write to me", "给我写信")}</h2>
+  <p>{t("Is there something you could show me in ten seconds that would take ten minutes to explain in writing? I’d love to hear about it, especially if you’re trying to teach it to an AI.", "你手边有没有一件事，演示只要十秒，写清楚却得花十分钟？如果你也在琢磨怎么把它教给 AI，我很想听听你的例子。")}</p>
+  <p>{link('mailto:' + email, email)}</p>
+</section>"""
+
+
+def build_language(zh):
+    """Write one homepage and its three articles, with matching translations."""
+    def t(en, cn):
+        """Choose the local version of a label or paragraph."""
+        return cn if zh else en
+
+    lang = t("en", "zh-CN")
+    base = t("/", "/zh/")
+    alt = t("/zh/", "/")
+    thesis = work + t("THESIS.md", "THESIS.zh.md")
+    mtcode = mytype + t("/blob/main/README.en.md", "")
+    titles = [
+        t("duroey — Personal website, projects and writing", "duroey｜个人主页、作品与随笔"),
+        t("MyType — Finding my way back to Codex and Claude Code by voice | duroey", "MyType｜在 Mac 上用语音找回 Codex 和 Claude Code 会话 · duroey"),
+        t("Who should my personal agent introduce me to? | duroey", "个人智能体该介绍我认识谁？｜duroey"),
+        t("DSH Study Tree — Branch conversations in DeepSeek Harness | duroey", "DSH Study Tree｜在 DeepSeek Harness 里划词创建会话分支 · duroey"),
+    ]
+    descs = [
+        t("I’m duroey. I make MyType and DSH Study Tree and explore full-duplex multimodal interaction. My projects, writing and contributions to Open Skydive, DeskDive and Looped Qwen.", "我是 duroey，做了 MyType 和 DSH Study Tree，正在研究全双工多模态交互。这里有我的项目、随笔，以及给 Open Skydive、DeskDive 和 Looped Qwen 提交的代码。"),
+        t("Why I built a Mac dictation tool that can find my original Codex, Claude Code or Antigravity session and let me pick up where I left off.", "我为什么把 Mac 语音输入法做成了能找回 Codex、Claude Code 或 Antigravity 会话的工具。"),
+        t("What would an AI need to ask before introducing two people who have been solving the same problem?", "两个人反复在解决同一个问题。个人智能体在介绍他们认识之前，还需要知道什么？"),
+        t("How I follow a question in a new DeepSeek Harness session and return to the sentence where it started.", "如何在 DeepSeek Harness 里从一句话派生新对话，追问之后再回到原文。"),
+    ]
+
+    def page(ind, content):
+        """Keep published URLs, social metadata and navigation in sync."""
+        path = pages[ind]
+        loc = root + base + path
+        person = {
+            "@type": "Person", "@id": root + "/#duroey", "name": "duroey",
+            "url": root + "/", "sameAs": [gh], "email": "mailto:" + email,
+            "image": root + "/assets/duroey.jpg",
+            "knowsAbout": ["Personal AI agents", "Full-duplex multimodal interaction",
+                           "Agent memory", "Human–AI collaboration", "macOS development"],
+        }
+        cover = root + "/assets/cover.png"
+        schema = {
+            "@context": "https://schema.org", "@type": "Article" if ind else "ProfilePage",
+            "url": loc, "inLanguage": lang, "name": titles[ind], "description": descs[ind],
+        }
+        if ind:
+            schema.update(author=person, headline=titles[ind], mainEntityOfPage=loc, image=cover)
+        else:
+            schema["mainEntity"] = person
+        label = "div" if ind else "h1"
+        identity = f'<img src="/assets/duroey.jpg" alt="" width="55" height="55">duroey'
+        alternate = t("中文", "English")
+        switch = f'<a class="language" href="{alt+path}" lang="{t("zh-CN", "en")}">{alternate}</a>'
+        ht = f"""<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
@@ -48,7 +174,8 @@ for zh in [False,True]:
 <meta name="description" content="{esc(descs[ind])}">
 <meta name="author" content="duroey">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#fbfcfd">
+<meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191c1b" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="{loc}">
 <link rel="alternate" hreflang="en" href="{root}/{path}">
 <link rel="alternate" hreflang="zh-CN" href="{root}/zh/{path}">
@@ -59,49 +186,51 @@ for zh in [False,True]:
 <meta property="og:description" content="{esc(descs[ind])}">
 <meta property="og:locale" content="{t('en_US','zh_CN')}">
 <meta property="og:site_name" content="duroey">
-<meta property="og:image" content="{root}/assets/cover.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="{cover}">
+<meta property="og:image:alt" content="duroey · MyType · DSH Study Tree">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
-<link rel="preload" href="/assets/dm-sans.woff2" as="font" crossorigin>
+<link rel="icon" type="image/jpeg" href="/assets/duroey.jpg">
+<link rel="preload" href="/assets/source-serif-4.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
-<header class="wrap">
-<a href="{base}" class="wordmark">{mark}duroey</a>
-<nav aria-label="{t('Main','主要导航')}">{link(base+'#projects',t('Projects','项目'))}{link(base+'collaboration/',t('Research','研究'))}{link('#contact',t('Contact','联系'))}</nav>
-<div class="right"><a class="gh" href="{gh}" aria-label="duroey on GitHub">{git}GitHub</a><a class="lang" href="{alt+path}" lang="{t('zh-CN','en')}">{globe}{t('中文','English')}</a></div>
+<header class="masthead">
+  <{label} class="identity" id="duroey"><a href="{base}">{identity}</a></{label}>
+  <nav aria-label="{t("Main", "主要导航")}">
+    {link(base + "#projects", t("Projects", "项目"))}
+    {link(base + "#contributions", t("Contributions", "开源贡献"))}
+    {link(base + "#writing", t("Writing", "随笔"))}
+  </nav>
+  {switch}
 </header>
-<main class="wrap">{content}</main>
-<aside id="contact"><div class="wrap"><h2>{t('What are you building?','你在做什么？')}</h2><div><p>{t('I’d like to meet people building voice interfaces, personal agents and tools for collaboration. Tell me about a problem you’re trying to solve, or send me something I can try.','我想认识做语音交互、个人智能体和协作工具的人。欢迎从一个正在解决的具体问题聊起，也可以直接发来一个能上手试的原型。')}</p>{link('mailto:'+email,email)}</div></div></aside>
-<footer class="wrap">{link(base,'duroey')}<div>{link(thesis,t('Full thesis','完整构想'))}{link(gh,'GitHub')}{link(alt+path,t('中文','English'))}</div></footer>
-</body></html>'''
-        file=out/base.strip('/')/path/'index.html'; file.parent.mkdir(exist_ok=True,parents=True); file.write_text(ht)
-    entries=[
-    ('MyType',t('macOS · Swift · Open source','macOS · Swift · 开源'),t('I can describe a task out loud, find the original Codex, Claude Code or Antigravity session, and pick up where I left off. I use it every day on my Mac.','我用语音描述一件事，找回昨天的 Codex、Claude Code 或 Antigravity 会话，直接回到当时的窗口接着做。这是我每天在 Mac 上使用的语音工作台。'),base+'mytype/',t('Explore MyType','了解 MyType')),
-    ('Second Brain',t('Python · SQLite · Prototype','Python · SQLite · 私有原型'),t('A local tool that turns corrections in agent conversations into hypotheses I can check. It keeps the original evidence and tests what changes when one source is removed.','我把会话里的纠错整理成可验证的猜想，保留原文依据。拿掉其中一条来源后，这个跨项目的联系还成不成立？'),brain,t('Research notes','研究笔记')),
-    (t('Desk companion','桌面伴侣'),t('ESP32-S3 · Prototype','ESP32-S3 · 硬件原型'),t('When a call takes over the Mac’s microphone and camera, my agent needs its own way to see and hear. This desk prototype pairs a camera, mic and touch display with MyType.','当视频会议占用电脑的麦克风和摄像头，智能体需要独立的感知入口。我把摄像头、麦克风和触摸屏接到 ESP32-S3 上，与 MyType 配合使用。'),thesis,t('Hardware notes','硬件构想')),
-    ('dsh-study-tree',t('TypeScript · Open source','TypeScript · 开源'),t('A plugin for DeepSeek Harness that lets me branch a conversation, explore a side question and return to the point where my thinking split.','使用 DeepSeek Harness 时，我经常想从一个问题岔出去，再回到最初的分歧点。这个插件把这些分支整理成一棵会话树。'),base+'dsh-study-tree/',t('Explore Study Tree','了解学习导航'))]
-    controls=[(t('Voice','表达'),t('Can I change my mind while the agent is working?','智能体动手之后，我还能随时改主意吗？')),(t('Memory','记忆'),t('Which corrections should carry over to the next task?','这次纠正过的事，哪些值得带到下一次？')),(t('Connection','协作'),t('Who is already working toward the same goal?','谁已经在为同一个目标而努力？'))]
-    btns=''.join(f'<button type="button" aria-pressed="{str(i==0).lower()}" data-copy="{esc(x[1])}">{x[0]}</button>' for i,x in enumerate(controls))
-    rows=''.join(f'<article class="entry"><div class="name">{marks[i]}<div><h3>{title}</h3><span class="kind">{kind}</span></div></div><p>{desc}</p>{link(url,lbl)}</article>' for i,(title,kind,desc,url,lbl) in enumerate(entries))
-    page(0,f'''
-<section class="intro"><div>
-<div class="kicker">{t('Personal AI & interaction','个人智能体与多模态交互')}</div>
-<h1>{t('I build tools for','我希望每个人都能')}<em>{t('thinking out loud.','边想，边说，边创造。')}</em></h1>
-<p class="lede">{t('I’m duroey. I build voice interfaces and study how personal AI agents can learn what matters to us and help us find people to build with.','我是 duroey。我做语音交互工具，也在研究个人智能体如何从真实工作中发现我们在乎什么，帮我们找到愿意一起做事的人。')}</p>
-<div class="links"><a class="button" href="#projects">{t('Explore projects','看看项目')}</a><a class="mail" href="mailto:{email}">{mail}{t('Email me','邮件联系')}</a></div>
-</div>
-<figure><canvas id="field" width="1252" height="820" aria-hidden="true"></canvas><div role="group" class="modes" aria-label="{t('Research questions','研究问题')}">{btns}</div><figcaption aria-live="polite" id="caption">{controls[0][1]}</figcaption></figure></section>
-<section id="projects"><div class="headline"><h2>{t('Selected projects','我做的项目')}</h2>{link(gh+'?tab=repositories',t('All repositories','全部代码仓库'))}</div>{rows}</section>
-<section class="note"><div><div class="kicker">{t('Research question','研究问题')}</div><h2>{t('Who should my personal agent introduce me to?','个人智能体该介绍我认识谁？')}</h2></div><div><p>{t('Two people keep solving the same problem. One wants to spend the next year on it. The other would gladly hand it off tomorrow. What would an agent need to know before it introduced them?','两个人反复在解决同一类问题。一个愿意再花一年做下去，另一个明天就想交给别人。要介绍他们认识，智能体还需要知道什么？')}</p>{link(base+'collaboration/',t('Read the research note','阅读研究笔记'))}</div></section>
-<script defer src="/assets/field.js"></script>''')
-    def art(ind,tag,title,items,refs):
-        body=f'<article class="article"><div class="kicker">duroey / {tag}</div><h1>{title}</h1>'
-        for typ,txt in items:
-            body+='<p class="first">'+txt+'</p>' if typ=='lead' else f'<{typ}>{txt}</{typ}>'
-        page(ind,body+'<div class="refs">'+''.join(link(url,lb) for url,lb in refs)+'</div></article>')
+<main>{content}</main>
+<footer{' id="contact"' if ind else ''}>
+  {link(base, t("duroey · Home", "duroey · 首页"))}
+  {link(gh, "GitHub")}
+  {link("mailto:" + email, t("Email", "邮件"))}
+  {switch}
+</footer>
+</body>
+</html>
+"""
+        file = out / base.strip("/") / path / "index.html"
+        file.parent.mkdir(exist_ok=True, parents=True)
+        file.write_text(ht, encoding="utf-8")
+
+    page(0, homepage(t, base, thesis))
+
+    def art(ind, tag, title, items, refs):
+        """Typeset an article and provide its sources and next links."""
+        body = [f'<article><div class="eyebrow">{tag}</div><h1>{title}</h1>']
+        for typ, txt in items:
+            body.append(f'<p class="first">{txt}</p>' if typ == 'lead' else f'<{typ}>{txt}</{typ}>')
+        refs_html = ''.join(link(url, lb) for url, lb in refs)
+        body.append(f'<div class="refs">{refs_html}</div></article>')
+        page(ind, "\n".join(body))
+
     art(1,t('Project notes','项目笔记'),t('MyType, from dictation to a voice workspace','MyType，从输入法到语音工作台'),[
     ('lead',t('I started with a small problem. If I edit the first sentence while I’m still thinking, I lose the second one. I wanted to speak into the app I was already using.','有时第一句话还没打完，我已经开始改它。等改满意，第二句话却忘了。我希望在手边的编辑器里开口，先把这一段想法完整说出来。')),
     ('p',t('I built MyType on macOS, starting from '+link('https://github.com/joewongjc/type4me','Type4Me')+'. It supports local and cloud speech recognition. I can keep the transcript as spoken or choose to have it edited or translated.','我基于 '+link('https://github.com/joewongjc/type4me','Type4Me')+' 开发了 macOS 上的 MyType。它支持本地和云端语音识别。说完后，我可以保留原话，也可以让它润色或翻译。')),
@@ -128,7 +257,6 @@ for zh in [False,True]:
     ('p',t('I would keep the work histories fixed and vary one fact at a time. Is the editor open to a trial? Is the builder looking for a tester or a cofounder? Did both agree to share the relevant details? Compare the decisions to ask a question, propose a meeting or stay quiet.','我想固定工作经历，每次只改一个条件。剪辑师现在是否愿意试用？开发者想找的是试用者还是合伙人？双方是否同意分享必要的信息？再比较智能体会选择追问、建议见面，还是暂时保持安静。')),
     ('p',t('I would keep raw conversations local and let each person approve the summary that leaves their device. After an introduction, I would ask each person whether they chose to take a concrete next step together. This is a proposed experiment. My current prototype works across my own projects.','我希望原始会话留在本地，每个人都能亲自确认可以分享的摘要。介绍之后，我想分别问双方，是否自愿一起推进了下一件具体的事。跨人协作仍是实验设想，目前的原型处理的是我自己的不同项目。'))],
     [(brain,t('Second Brain design','Second Brain 设计')),(thesis,t('My four-layer thesis','四层构想')),(base+'mytype/','MyType')])
-    tree=gh+'/dsh-study-tree'
     art(3,t('Project notes','项目笔记'),t('DSH Study Tree, a way back to the original question','DSH Study Tree，追问之后怎么回来？'),[
     ('lead',t('I ask how a microphone captures sound. Two paragraphs in, I have a new question. If a recording is sampled at 48 kHz, does that say anything about the pitch of the sound?','我本来在问麦克风怎么采集声音。读到第二段，突然又想知道，录音的采样率是 48 kHz，这和我听到的声音有多高是什么关系？')),
     ('p',t('This is why I built dsh-study-tree, an independent community plugin for DeepSeek Harness. I want to chase that question for as long as it takes, then return to the explanation of the microphone.','我写了一个独立的 DeepSeek Harness 社区插件 dsh-study-tree。我想在这里停下来，把采样率问明白，再回到刚才读到的那一句。')),
@@ -140,7 +268,30 @@ for zh in [False,True]:
     ('p',t('I pick the parent session in the tree. The return control tries to locate the passage I selected. If I have another question about sampling tomorrow, I can reopen that branch as a normal chat.','我在树里选回父会话，点“回到原文”，插件会尝试定位当时选中的段落。明天想继续问采样率，刚才那条分支还是一个可以直接接着聊的会话。')),
     ('p',t('With '+link(base+'mytype/','MyType')+', I can describe a task to find a conversation again. Here I already know the exact passage I want to come back to, so I can mark it while I read.','我用 '+link(base+'mytype/','MyType')+' 时，可以说出一件事，再去找当时的会话。读到一个想要追问的词时，我已经知道以后想回到哪里，顺手把这个位置留下来就够了。'))],
     [(tree+t('/blob/main/README.en.md',''),t('Code and installation','代码与安装')),(tree+'/blob/main/ARCHITECTURE.md',t('Architecture','架构说明')),(tree+'/releases',t('Releases','版本下载'))])
-locs=[root+pre+suffix for pre in ['/','/zh/'] for suffix in pages]
-(out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{s}</loc></url>\n' for s in locs)+'</urlset>\n')
-(out/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {root}/sitemap.xml\n')
-(out/'404.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/style.css"><title>Page unavailable · duroey</title></head><body><main class="article wrap"><h1>Page unavailable</h1><p><a href="/">duroey · Home</a> &nbsp; <a href="/zh/" lang="zh-CN">中文主页</a></p></main></body></html>')
+
+
+def main():
+    """Regenerate pages and crawler entry points without touching host proofs."""
+    for zh in (False, True):
+        build_language(zh)
+    locs = [root + pre + suffix for pre in ("/", "/zh/") for suffix in pages]
+    (out / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + ''.join(f'  <url><loc>{esc(s)}</loc></url>\n' for s in locs)
+        + '</urlset>\n', encoding="utf-8")
+    (out / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {root}/sitemap.xml\n", encoding="utf-8")
+    (out / "404.html").write_text("""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/style.css">
+<title>Page not found · duroey</title></head>
+<body><main><article><h1>Page not found</h1>
+<p><a href="/">duroey · Home</a> &nbsp; <a href="/zh/" lang="zh-CN">中文主页</a></p>
+</article></main></body></html>
+""", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

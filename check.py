@@ -26,6 +26,17 @@ for url in urls:
  data=json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>',txt,re.S).group(1))
  assert data['url']==url
  assert (data.get('mainEntity') or data['author'])['sameAs']==['https://github.com/duroey']
+ assert file(data.get('image') or data['mainEntity']['image']).is_file()
+ assert file(next(a['content'] for t,a in tags if a.get('property')=='og:image')).is_file()
+ target = next(a['href'] for t,a in tags if a.get('class')=='language')
+ assert urljoin(url,target) in urls and urljoin(url,target)!=url
+ if data['@type']=='ProfilePage':
+  anchors = {a['id'] for t,a in tags if 'id' in a}
+  assert {'projects','contributions','writing','contact'} <= anchors
+  links = {a['href'] for t,a in tags if t=='a'}
+  assert any('github.com/search?' in x and 'is%3Amerged' in x for x in links)
+  assert not any(x.startswith('https://github.com/pulls?') for x in links)
+  assert not any(t in ('button','canvas') for t,a in tags)
  for t,a in tags:
   dest=a.get('href') or a.get('src')
   if not dest:continue

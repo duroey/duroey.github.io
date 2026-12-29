@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MyType｜在 Mac 上用语音找回 Codex 和 Claude Code 会话 · duroey</title>
-<meta name="description" content="从语音输入到 Agent 工作台。MyType 如何结合视听聚焦听写、Codex 与 Claude Code 会话检索、原窗口直达与任务交接。">
+<meta name="description" content="我为什么把 Mac 语音输入法做成了能找回 Codex、Claude Code 或 Antigravity 会话的工具。">
 <meta name="author" content="duroey">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#fbfcfd">
+<meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191c1b" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://duroey.github.io/zh/mytype/">
 <link rel="alternate" hreflang="en" href="https://duroey.github.io/mytype/">
 <link rel="alternate" hreflang="zh-CN" href="https://duroey.github.io/zh/mytype/">
@@ -15,24 +16,47 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://duroey.github.io/zh/mytype/">
 <meta property="og:title" content="MyType｜在 Mac 上用语音找回 Codex 和 Claude Code 会话 · duroey">
-<meta property="og:description" content="从语音输入到 Agent 工作台。MyType 如何结合视听聚焦听写、Codex 与 Claude Code 会话检索、原窗口直达与任务交接。">
+<meta property="og:description" content="我为什么把 Mac 语音输入法做成了能找回 Codex、Claude Code 或 Antigravity 会话的工具。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="duroey">
 <meta property="og:image" content="https://duroey.github.io/assets/cover.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="duroey · MyType · DSH Study Tree">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
-<link rel="preload" href="/assets/dm-sans.woff2" as="font" crossorigin>
+<link rel="icon" type="image/jpeg" href="/assets/duroey.jpg">
+<link rel="preload" href="/assets/source-serif-4.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://duroey.github.io/zh/mytype/", "inLanguage": "zh-CN", "name": "MyType｜在 Mac 上用语音找回 Codex 和 Claude Code 会话 · duroey", "description": "从语音输入到 Agent 工作台。MyType 如何结合视听聚焦听写、Codex 与 Claude Code 会话检索、原窗口直达与任务交接。", "author": {"@type": "Person", "@id": "https://duroey.github.io/#duroey", "name": "duroey", "url": "https://duroey.github.io/", "sameAs": ["https://github.com/duroey"], "email": "mailto:duroeyli@gmail.com", "knowsAbout": ["Personal AI agents", "Full-duplex multimodal interaction", "Agent memory", "Human–AI collaboration", "macOS development"]}, "headline": "MyType｜在 Mac 上用语音找回 Codex 和 Claude Code 会话 · duroey", "mainEntityOfPage": "https://duroey.github.io/zh/mytype/", "image": "https://duroey.github.io/assets/cover.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://duroey.github.io/zh/mytype/", "inLanguage": "zh-CN", "name": "MyType｜在 Mac 上用语音找回 Codex 和 Claude Code 会话 · duroey", "description": "我为什么把 Mac 语音输入法做成了能找回 Codex、Claude Code 或 Antigravity 会话的工具。", "author": {"@type": "Person", "@id": "https://duroey.github.io/#duroey", "name": "duroey", "url": "https://duroey.github.io/", "sameAs": ["https://github.com/duroey"], "email": "mailto:duroeyli@gmail.com", "image": "https://duroey.github.io/assets/duroey.jpg", "knowsAbout": ["Personal AI agents", "Full-duplex multimodal interaction", "Agent memory", "Human–AI collaboration", "macOS development"]}, "headline": "MyType｜在 Mac 上用语音找回 Codex 和 Claude Code 会话 · duroey", "mainEntityOfPage": "https://duroey.github.io/zh/mytype/", "image": "https://duroey.github.io/assets/cover.png"}</script>
 </head>
 <body>
-<header class="wrap">
-<a href="/zh/" class="wordmark"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3.2" d="M4 16v7M11 11v17M19 4v32M27 13v14M34 16v6"/></svg>duroey</a>
-<nav aria-label="主要导航"><a href="/zh/#projects">项目</a><a href="/zh/collaboration/">研究</a><a href="#contact">联系</a></nav>
-<div class="right"><a class="gh" href="https://github.com/duroey" aria-label="duroey on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.58.1.8-.24.8-.55v-2.18c-3.25.7-3.94-1.4-3.94-1.4-.54-1.35-1.3-1.7-1.3-1.7-1.06-.73.08-.71.08-.71 1.18.08 1.8 1.2 1.8 1.2 1.05 1.8 2.74 1.28 3.41.98.11-.76.41-1.28.75-1.57-2.6-.29-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.21-3.15-.12-.3-.52-1.49.12-3.11 0 0 .98-.31 3.22 1.2a11.1 11.1 0 0 1 5.85 0c2.24-1.51 3.22-1.2 3.22-1.2.64 1.62.24 2.81.12 3.11.75.82 1.21 1.87 1.21 3.15 0 4.5-2.74 5.49-5.35 5.78.42.37.79 1.08.79 2.18v3.21c0 .31.22.66.81.55A11.7 11.7 0 0 0 12 .6"/></svg>GitHub</a><a class="lang" href="/mytype/" lang="en"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>English</a></div>
+<header class="masthead">
+  <div class="identity" id="duroey"><a href="/zh/"><img src="/assets/duroey.jpg" alt="" width="55" height="55">duroey</a></div>
+  <nav aria-label="主要导航">
+    <a href="/zh/#projects">项目</a>
+    <a href="/zh/#contributions">开源贡献</a>
+    <a href="/zh/#writing">随笔</a>
+  </nav>
+  <a class="language" href="/mytype/" lang="en">English</a>
 </header>
-<main class="wrap"><article class="article"><div class="kicker">duroey / 项目笔记</div><h1>MyType，从输入法到语音工作台</h1><p class="first">有时第一句话还没打完，我已经开始改它。等改满意，第二句话却忘了。我希望在手边的编辑器里开口，先把这一段想法完整说出来。</p><p>我基于 <a href="https://github.com/joewongjc/type4me">Type4Me</a> 开发了 macOS 上的 MyType。它支持本地和云端语音识别。说完后，我可以保留原话，也可以让它润色或翻译。</p><h2>同一句话，两种意图</h2><blockquote>“帮我找一下昨天那个窗口看着没动、命令还在后台跑的任务。”</blockquote><p>写下这句话时，我需要它原样出现在文章里。真在排查故障时，我想要的是昨天的窗口。所以我保留了两条快捷路径。听写把原话落到光标处，Agent 请求则检索候选会话，让我选中原始现场，回去核查。</p><h2>在 Mac 上找回 Codex 或 Claude Code 会话</h2><p>我会来回使用 Codex、Claude Code 和 Antigravity。共享收件箱把等待确认、仍在运行的工作放在一起。我可以交接上下文，也可以回到原会话看它到底执行了哪条命令、改了哪一行代码。</p><h2>说话声还不够</h2><p>我正在操作演示时，旁边也有人说话。只看音量，很难决定哪句话该进入编辑器。MyType 的聚焦听写结合了人脸、嘴部运动和声音。我也在用 MiniCPM-o 实验全双工通话。</p><h2>接下来想做的实验</h2><p>我想一边演示怎么核对两张表，一边指出要比较的列，选错时随时开口更正。智能体应该在执行中听到改口，及时调整动作，还允许我检查。最终，我希望边操作边讲，一键生成别人能照着执行的 SOP。把实时画面、纠正和流程生成连起来，仍是研究目标。</p><div class="refs"><a href="https://github.com/duroey/MyType">GitHub 仓库</a><a href="https://github.com/duroey/MyType/releases">Mac 版本下载</a><a href="/zh/collaboration/">从记忆到协作</a></div></article></main>
-<aside id="contact"><div class="wrap"><h2>你在做什么？</h2><div><p>我想认识做语音交互、个人智能体和协作工具的人。欢迎从一个正在解决的具体问题聊起，也可以直接发来一个能上手试的原型。</p><a href="mailto:duroeyli@gmail.com">duroeyli@gmail.com</a></div></div></aside>
-<footer class="wrap"><a href="/zh/">duroey</a><div><a href="https://github.com/duroey/duroey/blob/main/THESIS.zh.md">完整构想</a><a href="https://github.com/duroey">GitHub</a><a href="/mytype/">English</a></div></footer>
-</body></html>
+<main><article><div class="eyebrow">项目笔记</div><h1>MyType，从输入法到语音工作台</h1>
+<p class="first">有时第一句话还没打完，我已经开始改它。等改满意，第二句话却忘了。我希望在手边的编辑器里开口，先把这一段想法完整说出来。</p>
+<p>我基于 <a href="https://github.com/joewongjc/type4me">Type4Me</a> 开发了 macOS 上的 MyType。它支持本地和云端语音识别。说完后，我可以保留原话，也可以让它润色或翻译。</p>
+<h2>同一句话，两种意图</h2>
+<blockquote>“帮我找一下昨天那个窗口看着没动、命令还在后台跑的任务。”</blockquote>
+<p>写下这句话时，我需要它原样出现在文章里。真在排查故障时，我想要的是昨天的窗口。所以我保留了两条快捷路径。听写把原话落到光标处，Agent 请求则检索候选会话，让我选中原始现场，回去核查。</p>
+<h2>在 Mac 上找回 Codex 或 Claude Code 会话</h2>
+<p>我会来回使用 Codex、Claude Code 和 Antigravity。共享收件箱把等待确认、仍在运行的工作放在一起。我可以交接上下文，也可以回到原会话看它到底执行了哪条命令、改了哪一行代码。</p>
+<h2>说话声还不够</h2>
+<p>我正在操作演示时，旁边也有人说话。只看音量，很难决定哪句话该进入编辑器。MyType 的聚焦听写结合了人脸、嘴部运动和声音。我也在用 MiniCPM-o 实验全双工通话。</p>
+<h2>接下来想做的实验</h2>
+<p>我想一边演示怎么核对两张表，一边指出要比较的列，选错时随时开口更正。智能体应该在执行中听到改口，及时调整动作，还允许我检查。最终，我希望边操作边讲，一键生成别人能照着执行的 SOP。把实时画面、纠正和流程生成连起来，仍是研究目标。</p>
+<div class="refs"><a href="https://github.com/duroey/MyType">GitHub 仓库</a><a href="https://github.com/duroey/MyType/releases">Mac 版本下载</a><a href="/zh/collaboration/">从记忆到协作</a></div></article></main>
+<footer id="contact">
+  <a href="/zh/">duroey · 首页</a>
+  <a href="https://github.com/duroey">GitHub</a>
+  <a href="mailto:duroeyli@gmail.com">邮件</a>
+  <a class="language" href="/mytype/" lang="en">English</a>
+</footer>
+</body>
+</html>
