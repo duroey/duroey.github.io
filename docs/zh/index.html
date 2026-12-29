@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>duroey｜个人主页、作品与随笔</title>
-<meta name="description" content="我是 duroey。从用 Typeless、做 Mac 语音输入法 MyType，到研究全双工多模态交互。这里有我的经历、作品，以及给 Open Skydive 和 DeskDive 提交的代码。">
+<meta name="description" content="我是 duroey。我做了 Mac 语音输入法 MyType，正在研究全双工多模态。这里有我从用 Typeless 到做免按键听写的经历，以及我对 Looped Qwen、SimpleTuner、Open Skydive 和 DeskDive 的贡献。">
 <meta name="author" content="duroey">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://duroey.github.io/zh/">
 <meta property="og:title" content="duroey｜个人主页、作品与随笔">
-<meta property="og:description" content="我是 duroey。从用 Typeless、做 Mac 语音输入法 MyType，到研究全双工多模态交互。这里有我的经历、作品，以及给 Open Skydive 和 DeskDive 提交的代码。">
+<meta property="og:description" content="我是 duroey。我做了 Mac 语音输入法 MyType，正在研究全双工多模态。这里有我从用 Typeless 到做免按键听写的经历，以及我对 Looped Qwen、SimpleTuner、Open Skydive 和 DeskDive 的贡献。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="duroey">
 <meta property="og:image" content="https://duroey.github.io/assets/cover.png">
@@ -27,44 +27,44 @@
 <link rel="icon" type="image/jpeg" href="/assets/duroey.jpg">
 <link rel="preload" href="/assets/source-serif-4.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://duroey.github.io/zh/", "inLanguage": "zh-CN", "name": "duroey｜个人主页、作品与随笔", "description": "我是 duroey。从用 Typeless、做 Mac 语音输入法 MyType，到研究全双工多模态交互。这里有我的经历、作品，以及给 Open Skydive 和 DeskDive 提交的代码。", "mainEntity": {"@type": "Person", "@id": "https://duroey.github.io/#duroey", "name": "duroey", "url": "https://duroey.github.io/", "sameAs": ["https://github.com/duroey"], "email": "mailto:duroeyli@gmail.com", "image": "https://duroey.github.io/assets/duroey.jpg", "knowsAbout": ["Personal AI agents", "Full-duplex multimodal interaction", "Agent memory", "Human–AI collaboration", "macOS development"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://duroey.github.io/zh/", "inLanguage": "zh-CN", "name": "duroey｜个人主页、作品与随笔", "description": "我是 duroey。我做了 Mac 语音输入法 MyType，正在研究全双工多模态。这里有我从用 Typeless 到做免按键听写的经历，以及我对 Looped Qwen、SimpleTuner、Open Skydive 和 DeskDive 的贡献。", "mainEntity": {"@type": "Person", "@id": "https://duroey.github.io/#duroey", "name": "duroey", "url": "https://duroey.github.io/", "sameAs": ["https://github.com/duroey"], "email": "mailto:duroeyli@gmail.com", "image": "https://duroey.github.io/assets/duroey.jpg", "knowsAbout": ["Personal AI agents", "Full-duplex multimodal interaction", "Agent memory", "Human–AI collaboration", "macOS development"]}}</script>
 </head>
 <body>
 <header class="masthead">
   <h1 class="identity" id="duroey"><a href="/zh/"><img src="/assets/duroey.jpg" alt="" width="55" height="55">duroey</a></h1>
   <nav aria-label="主要导航">
-    <a href="/zh/#projects">项目</a>
     <a href="/zh/#contributions">开源贡献</a>
+    <a href="/zh/#projects">项目</a>
     <a href="/zh/#writing">随笔</a>
   </nav>
   <a class="language" href="/" lang="en">English</a>
 </header>
 <main>
 <div class="intro">
-  <p>用上 Typeless 后，我习惯了对着电脑说话。打字时，第一句改来改去，第二句就忘了。说话时，我可以讲到第三句，才想明白第一句该怎么写。</p><p>可我跟 AI 一起写代码时，说一句“打开昨天那个项目”，输入法就算一个字都没打错，项目还得我自己找。于是我动手改了 Mac 上的开源语音输入法 Type4Me，做成了 <a href="/zh/mytype/">MyType</a>。现在我说说昨天在忙什么，就能找回当时的对话。</p><p>回到那个窗口，AI 正讲着它打算怎么改，我想插一句“等一下，改这行”。要听懂“这行”，它得看见我的光标指在哪儿。要听见“等一下”，它自己说话的时候也得听我说。怎么让 AI 跟得上这句插话，就是我现在研究<a href="/zh/mytype/">全双工多模态交互</a>的起点。</p>
+  <p>我用 Typeless 的时候就发现，快捷键不快捷。</p><p>我都点进输入框了，为什么还得按个键才能说话？我动手改了 Type4Me，做了 <a href="/zh/mytype/">MyType</a>。等我真把这一下省掉，才发现它替我解决了一个挺难的问题。</p><p>我指着屏幕说“这行删掉”。可能是在给旁边的人讲代码，也可能是在让 AI 动手改。摄像头看到的是同一张脸，麦克风听到的是同一句话。电脑怎么知道哪一次该动手？</p><p>假如 AI 边说边改，我插一句“等等”，它听得见吗？还来得及停手吗？我起初只想少按一个键，后来却研究起了<a href="/zh/mytype/">全双工多模态交互</a>。</p>
   <p class="contacts"><a href="https://github.com/duroey">GitHub</a><a href="mailto:duroeyli@gmail.com">duroeyli@gmail.com</a></p>
 </div>
-<section id="projects">
-  <div class="heading">
-    <h2>我做的东西</h2>
-    <a class="more" href="https://github.com/duroey?tab=repositories">代码仓库 <span aria-hidden="true">↗</span></a>
-  </div>
-  <dl><div><dt><a href="/zh/mytype/">MyType</a></dt><dd>说出昨天做的事，回到当时的 Codex 或 Claude Code 窗口接着做。</dd></div><div><dt><a href="/zh/dsh-study-tree/">DSH Study Tree</a></dt><dd>在 DeepSeek Harness 里划词追问，再回到原来那句话。</dd></div><div><dt><a href="https://github.com/duroey/duroey/blob/main/projects/second-brain.md">Second Brain</a></dt><dd>从不同项目的对话里找线索，保留原文供我核实。代码暂未公开。</dd></div><div><dt><a href="https://github.com/duroey/duroey/blob/main/THESIS.zh.md">桌面伴侣</a></dt><dd>我用 ESP32-S3 做了台桌面原型，给 MyType 接上独立的摄像头、麦克风和触摸屏。</dd></div></dl>
-</section>
 <section id="contributions">
   <div class="heading">
     <h2>开源贡献</h2>
     <a class="more" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aduroey+-user%3Aduroey&amp;type=pullrequests">已合并的 PR <span aria-hidden="true">↗</span></a>
   </div>
-  <dl><div><dt><a href="https://github.com/Anil-matcha/open-skydive/pull/765">Open Skydive <small>#765</small></a></dt><dd>让 Live 同时看到桌面和被遮住的 Mac 窗口，不打断前台操作。</dd></div><div><dt><a href="https://github.com/lymvista/DeskDive/pull/350">DeskDive <small>#350</small></a></dt><dd>改进实时模型的指令并补上测试，帮助它区分要写下的“明天四点见”和问助手的“这样说合适吗？”</dd></div><div><dt><a href="https://github.com/jasontitus/loopedqwen/pull/9">Looped Qwen <small>#9</small></a></dt><dd>给项目的 vLLM 后端加上张量并行支持，在四张 RTX 4090 上跑通了 Looped Qwen4-35B。</dd></div></dl>
-  <p class="proposals">我还提交了三项提案。我想在 <a href="https://github.com/Anil-matcha/open-skydive/pull/766">Open Skydive #766</a> 里边口述边问 AI 怎么改，在 <a href="https://github.com/QwenAudio/qwen-audio-agent/pull/676">Qwen Audio Agent</a> 里用语音接着上次的会话聊，在 <a href="https://github.com/OpenBMB/CPM-o-Desktop/pull/17">CPM-o-Desktop</a> 里随时给正在执行的编程任务追加指令。</p>
+  <dl><div><dt><a href="https://github.com/jasontitus/loopedqwen/pull/9">Looped Qwen <small>#9</small></a></dt><dd>给 vLLM 后端加上张量并行，按底座权重的切分方式拆分 LoRA。用 4 张 RTX 4090 跑通完整的 BF16 版 Qwen4-35B-A3B，5 个生成测试全部通过。<details><summary>双卡推理省了多少显存？</summary><p>在 L40S 上，我用同一套 FP8 权重做单卡、双卡对照。5 条提示的贪心生成结果逐个 token 一致。单卡显存峰值增量是 39.32 GiB，双卡分别为 22.42 和 22.43 GiB。每次只发一条请求时，吞吐也从每秒 6.59 个 token 降到了 5.70 个。另一次 4 卡 4090 测试用的是 BF16 权重，38.1 GiB 的嵌入表放在主机内存里。 <a href="https://github.com/jasontitus/loopedqwen/pull/9/files">查看代码改动</a></p></details></dd></div><div><dt><a href="https://github.com/bghira/SimpleTuner/pull/2874">SimpleTuner <small>#2874</small></a></dt><dd>修复<a href="https://github.com/bghira/SimpleTuner/pull/2850">远程训练读错配置的问题</a>，用两台机器下发并执行了一个 SDXL LoRA 训练任务。随后接入 Kubeflow，让 SimpleTuner 能在 Kubernetes 上启动单卡训练任务。<details><summary>怎样确认远端真的在跑这份配置？</summary><p>远程节点明明收到了配置，训练进程却读了默认文件。我改成每个任务单独写一份 JSON，再通过 CONFIG_PATH 指给训练进程。双机测试里，远端跑完一步 SDXL LoRA 训练，生成了检查点和最终权重。保存的 192 个张量里都没有无穷值或 NaN。 <a href="https://github.com/bghira/SimpleTuner/pull/2850/files">查看代码改动</a></p></details></dd></div><div><dt><a href="https://github.com/Anil-matcha/open-skydive/pull/765">Open Skydive <small>#765</small></a></dt><dd>让 Live 同时看到桌面和被遮住的 Mac 窗口，不打断前台操作。</dd></div><div><dt><a href="https://github.com/lymvista/DeskDive/pull/350">DeskDive <small>#350</small></a></dt><dd>改了实时模型的指令并补上测试，帮助它区分要写给朋友的“明天四点见”和问助手的“这样说合适吗？”</dd></div></dl>
+  <p class="proposals">另有几项提案，涉及边口述边问助手（<a href="https://github.com/Anil-matcha/open-skydive/pull/766">Open Skydive #766</a>）、用语音接着上次的会话聊（<a href="https://github.com/QwenAudio/qwen-audio-agent/pull/676">Qwen Audio Agent</a>），以及给指定任务追加指令或叫停（<a href="https://github.com/OpenBMB/CPM-o-Desktop/pull/17">CPM-o-Desktop #17</a> 和 <a href="https://github.com/OpenBMB/CPM-o-Desktop/pull/18">#18</a>）。</p>
+</section>
+<section id="projects">
+  <div class="heading">
+    <h2>我的开源项目</h2>
+    <a class="more" href="https://github.com/duroey?tab=repositories">代码仓库 <span aria-hidden="true">↗</span></a>
+  </div>
+  <dl><div><dt><a href="https://github.com/duroey/dsh-study-tree">DSH Study Tree</a></dt><dd>我做的 DeepSeek Harness 插件。选中一句话追问，就会派生一条继承上下文的独立会话。问完还能跳回原文。<a href="/zh/dsh-study-tree/">看一个例子</a></dd></div><div><dt><a href="https://github.com/duroey/ai-hardware-inspiration">AI 硬件灵感生成器</a></dt><dd>我把传感器、执行器和日常用品编成目录，用 Python 抽取组合，让模型构思用途，再搜索有没有人做过类似的产品。<a href="https://github.com/duroey/ai-hardware-inspiration/blob/main/generator/generate.py">生成代码</a></dd></div></dl>
+  <p class="proposals">我还在自己的 <a href="https://github.com/duroey/agentsview/commit/ae7d3fabab9849d55f040e2712d868ee864425f4">agentsview 分支</a>里给 Claude Code 和 Codex 加了纯对话归档，过滤工具日志，给解析、入库和索引都补了测试。</p>
 </section>
 <section id="writing">
   <h2>随笔</h2>
   <ul class="essays">
     <li><a href="/zh/mytype/">从 Typeless 到 MyType，再到全双工多模态</a></li>
     <li><a href="/zh/collaboration/">个人智能体该介绍我认识谁？</a></li>
-    <li><a href="https://github.com/duroey/duroey/blob/main/THESIS.zh.md">从语音输入到自发协作，我为什么把这些事放在一起</a></li>
   </ul>
 </section>
 <section id="contact">

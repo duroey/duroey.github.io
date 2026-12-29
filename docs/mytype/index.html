@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>From Typeless to MyType and full-duplex AI | duroey</title>
-<meta name="description" content="How using Typeless led me to build MyType, a Mac dictation app, and why “Wait, change this line” got me thinking about speech, vision and full-duplex interaction.">
+<meta name="description" content="Using Typeless made me want to dictate without pressing a key. Building MyType left me with a harder question. How can an AI tell when I’m talking to it, even while it’s speaking?">
 <meta name="author" content="duroey">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://duroey.github.io/mytype/">
 <meta property="og:title" content="From Typeless to MyType and full-duplex AI | duroey">
-<meta property="og:description" content="How using Typeless led me to build MyType, a Mac dictation app, and why “Wait, change this line” got me thinking about speech, vision and full-duplex interaction.">
+<meta property="og:description" content="Using Typeless made me want to dictate without pressing a key. Building MyType left me with a harder question. How can an AI tell when I’m talking to it, even while it’s speaking?">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="duroey">
 <meta property="og:image" content="https://duroey.github.io/assets/cover.png">
@@ -27,42 +27,39 @@
 <link rel="icon" type="image/jpeg" href="/assets/duroey.jpg">
 <link rel="preload" href="/assets/source-serif-4.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://duroey.github.io/mytype/", "inLanguage": "en", "name": "From Typeless to MyType and full-duplex AI | duroey", "description": "How using Typeless led me to build MyType, a Mac dictation app, and why “Wait, change this line” got me thinking about speech, vision and full-duplex interaction.", "author": {"@type": "Person", "@id": "https://duroey.github.io/#duroey", "name": "duroey", "url": "https://duroey.github.io/", "sameAs": ["https://github.com/duroey"], "email": "mailto:duroeyli@gmail.com", "image": "https://duroey.github.io/assets/duroey.jpg", "knowsAbout": ["Personal AI agents", "Full-duplex multimodal interaction", "Agent memory", "Human–AI collaboration", "macOS development"]}, "headline": "From Typeless to MyType and full-duplex AI | duroey", "mainEntityOfPage": "https://duroey.github.io/mytype/", "image": "https://duroey.github.io/assets/cover.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://duroey.github.io/mytype/", "inLanguage": "en", "name": "From Typeless to MyType and full-duplex AI | duroey", "description": "Using Typeless made me want to dictate without pressing a key. Building MyType left me with a harder question. How can an AI tell when I’m talking to it, even while it’s speaking?", "author": {"@type": "Person", "@id": "https://duroey.github.io/#duroey", "name": "duroey", "url": "https://duroey.github.io/", "sameAs": ["https://github.com/duroey"], "email": "mailto:duroeyli@gmail.com", "image": "https://duroey.github.io/assets/duroey.jpg", "knowsAbout": ["Personal AI agents", "Full-duplex multimodal interaction", "Agent memory", "Human–AI collaboration", "macOS development"]}, "headline": "From Typeless to MyType and full-duplex AI | duroey", "mainEntityOfPage": "https://duroey.github.io/mytype/", "image": "https://duroey.github.io/assets/cover.png"}</script>
 </head>
 <body>
 <header class="masthead">
   <div class="identity" id="duroey"><a href="/"><img src="/assets/duroey.jpg" alt="" width="55" height="55">duroey</a></div>
   <nav aria-label="Main">
-    <a href="/#projects">Projects</a>
     <a href="/#contributions">Contributions</a>
+    <a href="/#projects">Projects</a>
     <a href="/#writing">Writing</a>
   </nav>
   <a class="language" href="/zh/mytype/" lang="zh-CN">中文</a>
 </header>
 <main><article><div class="eyebrow">Personal notes · MyType</div><h1>From Typeless to MyType and full-duplex AI</h1>
-<p class="first">One thing I liked about Typeless was that I could get the first sentence wrong.</p>
-<p>When I sit down to explain a problem to an AI, I’ll often have a rough idea of what happened, what I tried and where I got stuck. Put a keyboard in front of me and I start polishing the opening sentence. A few edits later, I’ve lost the detail I sat down to explain.</p>
-<p>Talking works the other way round for me. I start in the middle, back up, change my mind. Sometimes it takes three sentences to figure out how the first one should go. With voice dictation I can do all of that right in the text box and edit once the thought is out.</p>
-<h2>Two changes on the same evening</h2>
-<p>The more I dictated, the more I noticed what I was doing with my hands. I’d stop to think, then reach for a shortcut to start talking again. And before I could ask a coding agent to pick up where we’d left off, I’d have to track down the right project and the right window.</p>
-<p>I started building <a href="https://github.com/duroey/MyType/blob/main/README.en.md">MyType</a> on top of <a href="https://github.com/joewongjc/type4me">Type4Me</a>, an open-source Mac dictation app. Looking through the early commits, I found both of those little annoyances on the evening of June 4.</p>
-<p>At <a href="https://github.com/duroey/MyType/commit/d863516a3b7cbfe36adde0603716f317d1a4d399">9:58 p.m.</a> I added a way to say a project name and launch Claude Code in its directory. At <a href="https://github.com/duroey/MyType/commit/a1b89cbcad515819bb2871e69b3c53d776f32585">10:20 p.m.</a> I added automatic dictation. With the cursor in a text field, I could pause, gather my thoughts and start talking again without pressing a key.</p>
-<p>I don’t always remember which project a conversation belongs to. I might just remember that a window looked idle while a command was still running in the background. These days I can use MyType’s agent shortcut, describe that symptom and pick the original Codex or Claude Code conversation from the matches. Then I can see the command for myself.</p>
-<h2>What the keypress used to tell the computer</h2>
-<p>That keypress used to mean “I’m about to dictate.” Once I took it away, the computer had to guess. Early on I used the volume of the audio. Someone talking next to me could be just as loud as I was. So I added a camera to the decision. In focus mode, MyType now checks <a href="https://github.com/duroey/MyType/commit/ca0fe7c055b5add6c07ab01ae8e8d9dc02851391">the sound against what it can see</a>, including my face and whether my mouth is moving.</p>
-<p>Even if the computer knows it’s me, there’s still a question. Who am I talking to? Try saying this with the cursor in a reply box.</p>
+<p class="first">What bothered me about Typeless was the shortcut. It didn’t feel like a shortcut.</p>
+<p>I’ve just clicked into a text box. The cursor is blinking right there. Why do I still have to reach for the keyboard before I can say anything?</p>
+<p>I built <a href="https://github.com/duroey/MyType/blob/main/README.en.md">MyType</a> on top of <a href="https://github.com/joewongjc/type4me">Type4Me</a>, an open-source Mac dictation app. My first attempt at <a href="https://github.com/duroey/MyType/commit/a1b89cbcad515819bb2871e69b3c53d776f32585">hands-free dictation</a> was simple. If the cursor was in a text field and the mic picked up enough sound, start recording. I could speak, pause to think and carry on, all without touching the keyboard.</p>
+<h2>Who am I talking to?</h2>
+<p>Someone sitting next to me can be loud enough to set it off, too. So I got the camera involved. I tried tracking mouth movements. MyType’s focus mode now <a href="https://github.com/duroey/MyType/commit/10334fcd93d21872f92df1cc69c912cbe0e03d6b">lines up the mic and camera over the same 960 milliseconds</a> to check the sound level, whether I’m in the frame and which way I’m facing.</p>
+<p>Here’s the case that still bothers me. I’m showing someone a bug. I’m looking straight at the screen, pointing at a line of code, explaining what’s wrong. The camera has the right face. It’s my voice. I’m even looking in the right direction. And I don’t want a single word of that explanation typed into the editor.</p>
+<p>Only then did I appreciate what I’d given up with the shortcut. Every time I pressed it, I was telling the computer who I was talking to.</p>
 <blockquote>“See you at three. Sorry, four. Does that sound too abrupt?”</blockquote>
-<p>I want my friend to see “See you at four.” I want the AI to answer the question. I’ve switched who I’m talking to without moving the cursor or even taking a breath.</p>
-<p>I used that example in <a href="https://github.com/lymvista/DeskDive/pull/350">DeskDive</a>, where I changed the instructions for the live model and added tests. In <a href="https://github.com/Anil-matcha/open-skydive/pull/766">a proposal for Open Skydive</a> I also had the Mac check that the original text field and selection were still in place before inserting a draft. I want to be the one who presses Send.</p>
-<h2>“Wait, change this line.”</h2>
-<p>Back in that coding window, suppose the AI is explaining how it plans to fix the problem. Halfway through, I see it’s looking at the wrong line. I move the pointer and cut in.</p>
-<p>Which line? The camera that helped tell whether I was speaking is facing me. The answer is on my screen, right under my pointer. I want the AI to see what I’m showing it at the instant I say “this.”</p>
-<p>Sometimes I want it to see the result of the edit, too. In <a href="https://github.com/Anil-matcha/open-skydive/pull/765">Open Skydive</a> I added a way to share a second Mac window alongside the desktop. I can fill the screen with my editor and the AI can still see the preview behind it.</p>
-<p>And what about “wait”? I already know something is wrong while the AI is still speaking. I want it to hear me then, stop the edit it was about to make and check the line I’m pointing at. By the time it finishes its explanation, the code may already have changed.</p>
-<p>That’s how I got to full-duplex multimodal interaction. I’m experimenting with two-way calls in MyType using MiniCPM-o. I’m still working out how to connect a spoken correction and a moving pointer to the task running in the background.</p>
-<p>Once I’ve walked the AI through a fix, pointing out what to change and explaining why, I’d like to click once and turn that demonstration into a step-by-step guide someone else can follow.</p>
-<p>What I liked about Typeless was the freedom to start a sentence before I knew how it would end. I’d like to keep that freedom once the AI has started working.</p>
-<div class="refs"><a href="https://github.com/duroey/MyType/blob/main/README.en.md">MyType on GitHub</a><a href="https://github.com/duroey/MyType/releases">Mac releases</a><a href="/#contributions">Open source contributions</a></div></article></main>
+<p>This is a test case I used in <a href="https://github.com/lymvista/DeskDive/pull/350">DeskDive</a>. I haven’t even paused and I’ve already switched audiences. My friend should get “See you at four.” I want the assistant to answer the question. I changed the live model’s instructions and added tests. I also <a href="https://github.com/Anil-matcha/open-skydive/pull/766">proposed a check in Open Skydive</a> so the Mac would verify the original field and selection before inserting a draft.</p>
+<h2>Which agent should hear me?</h2>
+<p>I often have Codex, Claude Code and Antigravity open at once. I remember what I asked them to do. I don’t necessarily remember which conversation I said it in. If I have to open every window and read through the history, I’ve got a bigger interruption on my hands than pressing a key.</p>
+<p>The same evening I added hands-free dictation, I also made it possible to <a href="https://github.com/duroey/MyType/commit/d863516a3b7cbfe36adde0603716f317d1a4d399">open a project by saying its name</a>. Since then I’ve built local search across sessions, a way to hand a task from one agent to another, and a shared inbox. When one of them needs me, I can go straight back to the original window and see the exact command or code change.</p>
+<p>There’s still a separate agent shortcut in MyType. Yes, I put a shortcut in the app I built to get rid of one. Until I can reliably distinguish a request to act from words I’m dictating, I want that choice in my hands.</p>
+<h2>What if it’s already doing the work?</h2>
+<p>Suppose I’m talking an agent through a change. I point to a window and say “This one.” By the time the transcript is ready, I’ve switched windows. The frame the model needs is the one from the moment I spoke. And sometimes it needs a view that’s no longer on the desktop. In <a href="https://github.com/Anil-matcha/open-skydive/pull/765">Open Skydive</a> I added a way to keep sharing a selected Mac window even when my editor is covering it.</p>
+<p>Timing matters in the other direction too. If I hear the AI start to explain the wrong change, I want to cut in immediately. Can it keep listening while it talks? Can what I just said change the action it’s about to take? That’s what led me to full-duplex multimodal interaction.</p>
+<p>I’ve been experimenting with MiniCPM-o duplex calls in MyType. I also sent two patches to CPM-o-Desktop. <a href="https://github.com/OpenBMB/CPM-o-Desktop/pull/17">The first</a> forwards a correction like “Only change the tests” to the running Codex or Claude Code session. The agent still decides when to act on it.</p>
+<p><a href="https://github.com/OpenBMB/CPM-o-Desktop/pull/18">The second</a> came out of a bug in a two-task test. With a flight search and a weather check running, “成都的机票不用查了” (“Stop looking for flights to Chengdu”) stopped both. A rule had read the last character of Chengdu, 都, as “all.” My patch keeps the selected task IDs and checks them against the tasks that existed when the request came in. I tested that part with simulated sessions.</p>
+<p>I still want to show an AI a workflow once and get back instructions someone else can follow. But I keep coming back to that shortcut. Before, one keypress told the computer when to listen and which window to write in. Now I’m trying to make sure it hears a correction in time and changes only the thing I meant.</p>
+<div class="refs"><a href="https://github.com/duroey/MyType/blob/main/README.en.md">MyType on GitHub</a><a href="https://github.com/duroey/MyType/blob/main/LICENSE">MyType license</a><a href="https://github.com/duroey/MyType/releases">Mac releases</a><a href="/#contributions">Open source contributions</a></div></article></main>
 <footer id="contact">
   <a href="/">duroey · Home</a>
   <a href="https://github.com/duroey">GitHub</a>

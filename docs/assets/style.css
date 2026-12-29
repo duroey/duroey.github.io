@@ -130,6 +130,11 @@ dt a:hover { color: var(--link); }
 dt small { white-space: nowrap; color: var(--soft); font: 440 .8rem var(--sans); }
 :lang(zh-CN) dl { line-height: 1.72; font-size: 1.055rem; }
 :lang(zh-CN) dt { font-weight: 650; }
+dd details { margin-top: .42em; }
+dd summary { cursor: pointer; color: var(--link); font: 500 .93rem/1.6 var(--sans); }
+dd summary:hover { text-decoration: underline; text-underline-offset: .19em; }
+dd summary:focus-visible { outline: 2px solid var(--link); outline-offset: .2em; }
+dd details p { margin: .55em 0; padding-left: .9em; border-left: 2px solid var(--rule); font-size: .96em; }
 .proposals { margin-top: 1.42rem; font-size: .92em; }
 .essays { padding: 0; list-style: none; }
 .essays li { margin-top: .7rem; }
