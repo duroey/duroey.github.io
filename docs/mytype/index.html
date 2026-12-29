@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MyType — Finding my way back to Codex and Claude Code by voice | duroey</title>
-<meta name="description" content="Why I built a Mac dictation tool that can find my original Codex, Claude Code or Antigravity session and let me pick up where I left off.">
+<title>From Typeless to MyType and full-duplex AI | duroey</title>
+<meta name="description" content="How using Typeless led me to build MyType, a Mac dictation app, and why “Wait, change this line” got me thinking about speech, vision and full-duplex interaction.">
 <meta name="author" content="duroey">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
@@ -15,8 +15,8 @@
 <link rel="alternate" hreflang="x-default" href="https://duroey.github.io/mytype/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://duroey.github.io/mytype/">
-<meta property="og:title" content="MyType — Finding my way back to Codex and Claude Code by voice | duroey">
-<meta property="og:description" content="Why I built a Mac dictation tool that can find my original Codex, Claude Code or Antigravity session and let me pick up where I left off.">
+<meta property="og:title" content="From Typeless to MyType and full-duplex AI | duroey">
+<meta property="og:description" content="How using Typeless led me to build MyType, a Mac dictation app, and why “Wait, change this line” got me thinking about speech, vision and full-duplex interaction.">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="duroey">
 <meta property="og:image" content="https://duroey.github.io/assets/cover.png">
@@ -27,7 +27,7 @@
 <link rel="icon" type="image/jpeg" href="/assets/duroey.jpg">
 <link rel="preload" href="/assets/source-serif-4.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://duroey.github.io/mytype/", "inLanguage": "en", "name": "MyType — Finding my way back to Codex and Claude Code by voice | duroey", "description": "Why I built a Mac dictation tool that can find my original Codex, Claude Code or Antigravity session and let me pick up where I left off.", "author": {"@type": "Person", "@id": "https://duroey.github.io/#duroey", "name": "duroey", "url": "https://duroey.github.io/", "sameAs": ["https://github.com/duroey"], "email": "mailto:duroeyli@gmail.com", "image": "https://duroey.github.io/assets/duroey.jpg", "knowsAbout": ["Personal AI agents", "Full-duplex multimodal interaction", "Agent memory", "Human–AI collaboration", "macOS development"]}, "headline": "MyType — Finding my way back to Codex and Claude Code by voice | duroey", "mainEntityOfPage": "https://duroey.github.io/mytype/", "image": "https://duroey.github.io/assets/cover.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://duroey.github.io/mytype/", "inLanguage": "en", "name": "From Typeless to MyType and full-duplex AI | duroey", "description": "How using Typeless led me to build MyType, a Mac dictation app, and why “Wait, change this line” got me thinking about speech, vision and full-duplex interaction.", "author": {"@type": "Person", "@id": "https://duroey.github.io/#duroey", "name": "duroey", "url": "https://duroey.github.io/", "sameAs": ["https://github.com/duroey"], "email": "mailto:duroeyli@gmail.com", "image": "https://duroey.github.io/assets/duroey.jpg", "knowsAbout": ["Personal AI agents", "Full-duplex multimodal interaction", "Agent memory", "Human–AI collaboration", "macOS development"]}, "headline": "From Typeless to MyType and full-duplex AI | duroey", "mainEntityOfPage": "https://duroey.github.io/mytype/", "image": "https://duroey.github.io/assets/cover.png"}</script>
 </head>
 <body>
 <header class="masthead">
@@ -39,19 +39,30 @@
   </nav>
   <a class="language" href="/zh/mytype/" lang="zh-CN">中文</a>
 </header>
-<main><article><div class="eyebrow">Project notes</div><h1>MyType, from dictation to a voice workspace</h1>
-<p class="first">I started with a small problem. If I edit the first sentence while I’m still thinking, I lose the second one. I wanted to speak into the app I was already using.</p>
-<p>I built MyType on macOS, starting from <a href="https://github.com/joewongjc/type4me">Type4Me</a>. It supports local and cloud speech recognition. I can keep the transcript as spoken or choose to have it edited or translated.</p>
-<h2>One sentence, two intentions</h2>
-<blockquote>“Find the task from yesterday where the window looked idle but the command was still running.”</blockquote>
-<p>When I’m drafting this page, those words belong on the page. When I’m debugging, I want the exact window back. I kept separate shortcuts for dictation and agent requests. For a request, I can review matching sessions, open the original conversation and check the work myself.</p>
-<h2>How I find a Codex or Claude Code session on my Mac</h2>
-<p>I work across Codex, Claude Code and Antigravity. A shared inbox lets me see which tasks are waiting for me and which are still running. I can hand off context to another agent and return to inspect a command or a diff.</p>
-<h2>When speech alone is ambiguous</h2>
-<p>If somebody else is talking while I demonstrate something, volume is a poor guide to whose words belong in the editor. MyType’s focus mode combines face and mouth movement with sound. I’m also experimenting with full-duplex conversation using MiniCPM-o.</p>
-<h2>What I want to try next</h2>
-<p>I want to compare two tables on screen, point to a column, then interrupt myself and pick another. A personal agent should follow the correction while it works, and let me inspect the revised action. Eventually I want to demonstrate a workflow once and turn it into a procedure another person can follow. Connecting live video, corrections and procedure generation is still research.</p>
-<div class="refs"><a href="https://github.com/duroey/MyType/blob/main/README.en.md">MyType on GitHub</a><a href="https://github.com/duroey/MyType/releases">Mac releases</a><a href="/collaboration/">From memory to collaboration</a></div></article></main>
+<main><article><div class="eyebrow">Personal notes · MyType</div><h1>From Typeless to MyType and full-duplex AI</h1>
+<p class="first">One thing I liked about Typeless was that I could get the first sentence wrong.</p>
+<p>When I sit down to explain a problem to an AI, I’ll often have a rough idea of what happened, what I tried and where I got stuck. Put a keyboard in front of me and I start polishing the opening sentence. A few edits later, I’ve lost the detail I sat down to explain.</p>
+<p>Talking works the other way round for me. I start in the middle, back up, change my mind. Sometimes it takes three sentences to figure out how the first one should go. With voice dictation I can do all of that right in the text box and edit once the thought is out.</p>
+<h2>Two changes on the same evening</h2>
+<p>The more I dictated, the more I noticed what I was doing with my hands. I’d stop to think, then reach for a shortcut to start talking again. And before I could ask a coding agent to pick up where we’d left off, I’d have to track down the right project and the right window.</p>
+<p>I started building <a href="https://github.com/duroey/MyType/blob/main/README.en.md">MyType</a> on top of <a href="https://github.com/joewongjc/type4me">Type4Me</a>, an open-source Mac dictation app. Looking through the early commits, I found both of those little annoyances on the evening of June 4.</p>
+<p>At <a href="https://github.com/duroey/MyType/commit/d863516a3b7cbfe36adde0603716f317d1a4d399">9:58 p.m.</a> I added a way to say a project name and launch Claude Code in its directory. At <a href="https://github.com/duroey/MyType/commit/a1b89cbcad515819bb2871e69b3c53d776f32585">10:20 p.m.</a> I added automatic dictation. With the cursor in a text field, I could pause, gather my thoughts and start talking again without pressing a key.</p>
+<p>I don’t always remember which project a conversation belongs to. I might just remember that a window looked idle while a command was still running in the background. These days I can use MyType’s agent shortcut, describe that symptom and pick the original Codex or Claude Code conversation from the matches. Then I can see the command for myself.</p>
+<h2>What the keypress used to tell the computer</h2>
+<p>That keypress used to mean “I’m about to dictate.” Once I took it away, the computer had to guess. Early on I used the volume of the audio. Someone talking next to me could be just as loud as I was. So I added a camera to the decision. In focus mode, MyType now checks <a href="https://github.com/duroey/MyType/commit/ca0fe7c055b5add6c07ab01ae8e8d9dc02851391">the sound against what it can see</a>, including my face and whether my mouth is moving.</p>
+<p>Even if the computer knows it’s me, there’s still a question. Who am I talking to? Try saying this with the cursor in a reply box.</p>
+<blockquote>“See you at three. Sorry, four. Does that sound too abrupt?”</blockquote>
+<p>I want my friend to see “See you at four.” I want the AI to answer the question. I’ve switched who I’m talking to without moving the cursor or even taking a breath.</p>
+<p>I used that example in <a href="https://github.com/lymvista/DeskDive/pull/350">DeskDive</a>, where I changed the instructions for the live model and added tests. In <a href="https://github.com/Anil-matcha/open-skydive/pull/766">a proposal for Open Skydive</a> I also had the Mac check that the original text field and selection were still in place before inserting a draft. I want to be the one who presses Send.</p>
+<h2>“Wait, change this line.”</h2>
+<p>Back in that coding window, suppose the AI is explaining how it plans to fix the problem. Halfway through, I see it’s looking at the wrong line. I move the pointer and cut in.</p>
+<p>Which line? The camera that helped tell whether I was speaking is facing me. The answer is on my screen, right under my pointer. I want the AI to see what I’m showing it at the instant I say “this.”</p>
+<p>Sometimes I want it to see the result of the edit, too. In <a href="https://github.com/Anil-matcha/open-skydive/pull/765">Open Skydive</a> I added a way to share a second Mac window alongside the desktop. I can fill the screen with my editor and the AI can still see the preview behind it.</p>
+<p>And what about “wait”? I already know something is wrong while the AI is still speaking. I want it to hear me then, stop the edit it was about to make and check the line I’m pointing at. By the time it finishes its explanation, the code may already have changed.</p>
+<p>That’s how I got to full-duplex multimodal interaction. I’m experimenting with two-way calls in MyType using MiniCPM-o. I’m still working out how to connect a spoken correction and a moving pointer to the task running in the background.</p>
+<p>Once I’ve walked the AI through a fix, pointing out what to change and explaining why, I’d like to click once and turn that demonstration into a step-by-step guide someone else can follow.</p>
+<p>What I liked about Typeless was the freedom to start a sentence before I knew how it would end. I’d like to keep that freedom once the AI has started working.</p>
+<div class="refs"><a href="https://github.com/duroey/MyType/blob/main/README.en.md">MyType on GitHub</a><a href="https://github.com/duroey/MyType/releases">Mac releases</a><a href="/#contributions">Open source contributions</a></div></article></main>
 <footer id="contact">
   <a href="/">duroey · Home</a>
   <a href="https://github.com/duroey">GitHub</a>

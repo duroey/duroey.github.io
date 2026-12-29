@@ -13,6 +13,8 @@ email = "duroeyli@gmail.com"
 work = gh + "/duroey/blob/main/"
 brain = work + "projects/second-brain.md"
 mytype = gh + "/MyType"
+open_skydive = "https://github.com/Anil-matcha/open-skydive"
+deskdive = "https://github.com/lymvista/DeskDive"
 tree = gh + "/dsh-study-tree"
 pages = ("", "mytype/", "collaboration/", "dsh-study-tree/")
 merged = "https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aduroey+-user%3Aduroey&type=pullrequests"
@@ -24,22 +26,27 @@ def link(url, title):
     return f'<a href="{esc(url)}">{esc(title)}</a>'
 
 
+def story_title(t):
+    """Use the same title in the essay, writing index and link previews."""
+    return t("From Typeless to MyType and full-duplex AI", "从 Typeless 到 MyType，再到全双工多模态")
+
+
 def homepage(t, base, thesis):
     """Render the introduction, work, contributions and essays in one language."""
     writing = base + "collaboration/"
-    mytype_note = link(base + "mytype/", "MyType")
+    story = base + "mytype/"
     intro = [
         t(
-            f"I often figure out what I mean halfway through saying it. When I type, I can spend so long editing the first sentence that I forget the second. That’s why I started working on {mytype_note}, the dictation tool I use every day on my Mac.",
-            f"我常常是说到一半，才想明白自己到底想说什么。可一打字，我就忍不住回头改第一句。等改满意了，第二句也忘了。为了能先一口气说完，我做了 {mytype_note}，一个我每天都在用的 Mac 语音输入工具。",
+            "Typeless got me into voice dictation. When I type, I can spend so long editing the first sentence that I forget the second. When I talk, I can get to the third sentence before I work out how the first one should go.",
+            "用上 Typeless 后，我习惯了对着电脑说话。打字时，第一句改来改去，第二句就忘了。说话时，我可以讲到第三句，才想明白第一句该怎么写。",
         ),
         t(
-            "Lately I’ve been exploring full-duplex voice and video. Say I’m showing an AI how to check a spreadsheet. I point to a column, then say “Wait, the one to its right.” Can it follow that correction as it works? I’d like to walk it through a task once and get back instructions someone else can follow.",
-            "最近我在研究全双工多模态交互。比如我一边指着屏幕，一边教 AI 核对两张表。它刚开始算，我改口说“等等，换右边那列”，它能跟上吗？我希望将来只要边做边讲一遍，AI 就能把这次演示整理成别人也能照着做的操作指南。",
+            f"When I’m coding with AI, though, I can dictate “Open yesterday’s project” perfectly and still have to go looking for it. So I started adapting an open-source Mac dictation app, Type4Me. With my version, {link(story, 'MyType')}, I can describe what I was doing and jump back into the conversation.",
+            f"可我跟 AI 一起写代码时，说一句“打开昨天那个项目”，输入法就算一个字都没打错，项目还得我自己找。于是我动手改了 Mac 上的开源语音输入法 Type4Me，做成了 {link(story, 'MyType')}。现在我说说昨天在忙什么，就能找回当时的对话。",
         ),
         t(
-            'I’m also curious about ' + link(writing, "who an AI might introduce me to") + ". If I’ve spent a week stuck on a problem, I’d love to meet someone who solved it and could use my help with the next step.",
-            "我还在想，假如 AI 知道我这周一直卡在哪儿，能不能" + link(writing, "帮我认识一个人") + "？对方刚好解决了这个问题，而我也恰好能帮上对方的忙。",
+            "Once I’m back in that window, I want to be able to cut in as the AI talks me through an edit. “Wait, change this line.” To understand “this line” it has to see where I’m pointing. To catch “wait” it has to listen while it talks. That’s how I got interested in " + link(story, "full-duplex multimodal AI") + ".",
+            "回到那个窗口，AI 正讲着它打算怎么改，我想插一句“等一下，改这行”。要听懂“这行”，它得看见我的光标指在哪儿。要听见“等一下”，它自己说话的时候也得听我说。怎么让 AI 跟得上这句插话，就是我现在研究" + link(story, "全双工多模态交互") + "的起点。",
         ),
     ]
     projects = [
@@ -57,13 +64,13 @@ def homepage(t, base, thesis):
             "我用 ESP32-S3 做了台桌面原型，给 MyType 接上独立的摄像头、麦克风和触摸屏。")),
     ]
     contributions = [
-        ("Open Skydive", "Anil-matcha/open-skydive", 765, t(
+        ("Open Skydive", open_skydive, 765, t(
             "I added a way to share a covered Mac window with Live without bringing it to the front.",
             "让 Live 同时看到桌面和被遮住的 Mac 窗口，不打断前台操作。")),
-        ("DeskDive", "lymvista/DeskDive", 350, t(
+        ("DeskDive", deskdive, 350, t(
             "I wrote instructions and tests to help the model separate “See you at four” from “Does that sound too abrupt?”",
             "改进实时模型的指令并补上测试，帮助它区分要写下的“明天四点见”和问助手的“这样说合适吗？”")),
-        ("Looped Qwen", "jasontitus/loopedqwen", 9, t(
+        ("Looped Qwen", "https://github.com/jasontitus/loopedqwen", 9, t(
             "I added tensor parallelism to the project’s vLLM backend and ran Looped Qwen4-35B across four RTX 4090s.",
             "给项目的 vLLM 后端加上张量并行支持，在四张 RTX 4090 上跑通了 Looped Qwen4-35B。")),
     ]
@@ -72,14 +79,15 @@ def homepage(t, base, thesis):
         for name, url, copy in projects
     )
     pr_rows = "".join(
-        f'<div><dt><a href="https://github.com/{repo}/pull/{number}">{name} <small>#{number}</small></a></dt><dd>{copy}</dd></div>'
+        f'<div><dt><a href="{repo}/pull/{number}">{name} <small>#{number}</small></a></dt><dd>{copy}</dd></div>'
         for name, repo, number, copy in contributions
     )
     qwen = link("https://github.com/QwenAudio/qwen-audio-agent/pull/676", "Qwen Audio Agent")
     cpm = link("https://github.com/OpenBMB/CPM-o-Desktop/pull/17", "CPM-o-Desktop")
+    draft = link(open_skydive + "/pull/766", "Open Skydive #766")
     more = t(
-        f"I’ve also proposed a way to follow up on existing sessions by voice in {qwen} and to steer a running coding task in {cpm}.",
-        f"另外两项提案也和我平时用 AI 写代码有关。我想在 {qwen} 里用语音接着上次的会话聊，在 {cpm} 里随时给正在执行的编程任务追加指令。",
+        f"I’ve also proposed letting people dictate a reply and ask for feedback in one breath in {draft}, pick up a conversation by voice in {qwen}, and steer a coding task as it runs in {cpm}.",
+        f"我还提交了三项提案。我想在 {draft} 里边口述边问 AI 怎么改，在 {qwen} 里用语音接着上次的会话聊，在 {cpm} 里随时给正在执行的编程任务追加指令。",
     )
     essay = t("Who should my personal agent introduce me to?", "个人智能体该介绍我认识谁？")
     longer = t("How I got from voice input to thinking about collaboration", "从语音输入到自发协作，我为什么把这些事放在一起")
@@ -106,6 +114,7 @@ def homepage(t, base, thesis):
 <section id="writing">
   <h2>{t("Writing", "随笔")}</h2>
   <ul class="essays">
+    <li>{link(story, story_title(t))}</li>
     <li>{link(writing, essay)}</li>
     <li>{link(thesis, longer)}</li>
   </ul>
@@ -130,13 +139,13 @@ def build_language(zh):
     mtcode = mytype + t("/blob/main/README.en.md", "")
     titles = [
         t("duroey — Personal website, projects and writing", "duroey｜个人主页、作品与随笔"),
-        t("MyType — Finding my way back to Codex and Claude Code by voice | duroey", "MyType｜在 Mac 上用语音找回 Codex 和 Claude Code 会话 · duroey"),
+        story_title(t) + t(" | duroey", "｜duroey"),
         t("Who should my personal agent introduce me to? | duroey", "个人智能体该介绍我认识谁？｜duroey"),
         t("DSH Study Tree — Branch conversations in DeepSeek Harness | duroey", "DSH Study Tree｜在 DeepSeek Harness 里划词创建会话分支 · duroey"),
     ]
     descs = [
-        t("I’m duroey. I make MyType and DSH Study Tree and explore full-duplex multimodal interaction. My projects, writing and contributions to Open Skydive, DeskDive and Looped Qwen.", "我是 duroey，做了 MyType 和 DSH Study Tree，正在研究全双工多模态交互。这里有我的项目、随笔，以及给 Open Skydive、DeskDive 和 Looped Qwen 提交的代码。"),
-        t("Why I built a Mac dictation tool that can find my original Codex, Claude Code or Antigravity session and let me pick up where I left off.", "我为什么把 Mac 语音输入法做成了能找回 Codex、Claude Code 或 Antigravity 会话的工具。"),
+        t("I’m duroey. Typeless got me into dictation. I built MyType and now study full-duplex multimodal AI. My projects, writing and contributions to Open Skydive and DeskDive.", "我是 duroey。从用 Typeless、做 Mac 语音输入法 MyType，到研究全双工多模态交互。这里有我的经历、作品，以及给 Open Skydive 和 DeskDive 提交的代码。"),
+        t("How using Typeless led me to build MyType, a Mac dictation app, and why “Wait, change this line” got me thinking about speech, vision and full-duplex interaction.", "用上 Typeless 之后，我在 Type4Me 的基础上做了 Mac 语音输入法 MyType。从开口找回编程会话，到让 AI 边说边听、看懂我指的那行代码，我是怎么走到全双工多模态的？"),
         t("What would an AI need to ask before introducing two people who have been solving the same problem?", "两个人反复在解决同一个问题。个人智能体在介绍他们认识之前，还需要知道什么？"),
         t("How I follow a question in a new DeepSeek Harness session and return to the sentence where it started.", "如何在 DeepSeek Harness 里从一句话派生新对话，追问之后再回到原文。"),
     ]
@@ -231,19 +240,76 @@ def build_language(zh):
         body.append(f'<div class="refs">{refs_html}</div></article>')
         page(ind, "\n".join(body))
 
-    art(1,t('Project notes','项目笔记'),t('MyType, from dictation to a voice workspace','MyType，从输入法到语音工作台'),[
-    ('lead',t('I started with a small problem. If I edit the first sentence while I’m still thinking, I lose the second one. I wanted to speak into the app I was already using.','有时第一句话还没打完，我已经开始改它。等改满意，第二句话却忘了。我希望在手边的编辑器里开口，先把这一段想法完整说出来。')),
-    ('p',t('I built MyType on macOS, starting from '+link('https://github.com/joewongjc/type4me','Type4Me')+'. It supports local and cloud speech recognition. I can keep the transcript as spoken or choose to have it edited or translated.','我基于 '+link('https://github.com/joewongjc/type4me','Type4Me')+' 开发了 macOS 上的 MyType。它支持本地和云端语音识别。说完后，我可以保留原话，也可以让它润色或翻译。')),
-    ('h2',t('One sentence, two intentions','同一句话，两种意图')),
-    ('blockquote',t('“Find the task from yesterday where the window looked idle but the command was still running.”','“帮我找一下昨天那个窗口看着没动、命令还在后台跑的任务。”')),
-    ('p',t('When I’m drafting this page, those words belong on the page. When I’m debugging, I want the exact window back. I kept separate shortcuts for dictation and agent requests. For a request, I can review matching sessions, open the original conversation and check the work myself.','写下这句话时，我需要它原样出现在文章里。真在排查故障时，我想要的是昨天的窗口。所以我保留了两条快捷路径。听写把原话落到光标处，Agent 请求则检索候选会话，让我选中原始现场，回去核查。')),
-    ('h2',t('How I find a Codex or Claude Code session on my Mac','在 Mac 上找回 Codex 或 Claude Code 会话')),
-    ('p',t('I work across Codex, Claude Code and Antigravity. A shared inbox lets me see which tasks are waiting for me and which are still running. I can hand off context to another agent and return to inspect a command or a diff.','我会来回使用 Codex、Claude Code 和 Antigravity。共享收件箱把等待确认、仍在运行的工作放在一起。我可以交接上下文，也可以回到原会话看它到底执行了哪条命令、改了哪一行代码。')),
-    ('h2',t('When speech alone is ambiguous','说话声还不够')),
-    ('p',t('If somebody else is talking while I demonstrate something, volume is a poor guide to whose words belong in the editor. MyType’s focus mode combines face and mouth movement with sound. I’m also experimenting with full-duplex conversation using MiniCPM-o.','我正在操作演示时，旁边也有人说话。只看音量，很难决定哪句话该进入编辑器。MyType 的聚焦听写结合了人脸、嘴部运动和声音。我也在用 MiniCPM-o 实验全双工通话。')),
-    ('h2',t('What I want to try next','接下来想做的实验')),
-    ('p',t('I want to compare two tables on screen, point to a column, then interrupt myself and pick another. A personal agent should follow the correction while it works, and let me inspect the revised action. Eventually I want to demonstrate a workflow once and turn it into a procedure another person can follow. Connecting live video, corrections and procedure generation is still research.','我想一边演示怎么核对两张表，一边指出要比较的列，选错时随时开口更正。智能体应该在执行中听到改口，及时调整动作，还允许我检查。最终，我希望边操作边讲，一键生成别人能照着执行的 SOP。把实时画面、纠正和流程生成连起来，仍是研究目标。'))],
-    [(mtcode,t('MyType on GitHub','GitHub 仓库')),(mytype+'/releases',t('Mac releases','Mac 版本下载')),(base+'collaboration/',t('From memory to collaboration','从记忆到协作'))])
+    launch = mytype + "/commit/d863516a3b7cbfe36adde0603716f317d1a4d399"
+    wake = mytype + "/commit/a1b89cbcad515819bb2871e69b3c53d776f32585"
+    focus = mytype + "/commit/ca0fe7c055b5add6c07ab01ae8e8d9dc02851391"
+    upstream = link("https://github.com/joewongjc/type4me", "Type4Me")
+    art(1, t("Personal notes · MyType", "随笔 · MyType"), story_title(t), [
+        ("lead", t(
+            "One thing I liked about Typeless was that I could get the first sentence wrong.",
+            "我喜欢用 Typeless，有个很简单的理由。第一句话说错了也没关系。")),
+        ("p", t(
+            "When I sit down to explain a problem to an AI, I’ll often have a rough idea of what happened, what I tried and where I got stuck. Put a keyboard in front of me and I start polishing the opening sentence. A few edits later, I’ve lost the detail I sat down to explain.",
+            "比如我想跟 AI 讲一个刚碰到的问题。刚才做了什么，试过哪几种办法，卡在哪一步，我脑子里大概是有的。可一动手打字，我就开始琢磨第一句该怎么写。删掉半句，换个说法，再读一遍。哎，刚才有个特别重要的细节，是什么来着？")),
+        ("p", t(
+            "Talking works the other way round for me. I start in the middle, back up, change my mind. Sometimes it takes three sentences to figure out how the first one should go. With voice dictation I can do all of that right in the text box and edit once the thought is out.",
+            "说话的时候，我可以从中间讲起，想起漏了什么就往回补。有时候讲到第三句，我才知道第一句该怎么说。语音输入法让我在原来的输入框里就能这么干。先把想法讲完，再收拾这一段话。")),
+        ("h2", t("Two changes on the same evening", "同一个晚上，我给输入法改了两处")),
+        ("p", t(
+            "The more I dictated, the more I noticed what I was doing with my hands. I’d stop to think, then reach for a shortcut to start talking again. And before I could ask a coding agent to pick up where we’d left off, I’d have to track down the right project and the right window.",
+            "说得多了，我发现自己还是老得伸手去够键盘。停下来想了一会儿，想好下一句，又得按一下快捷键。想让写代码的 AI 接着昨天的活儿干，开口之前，还得先翻出昨天那个项目，找对窗口。")),
+        ("p", t(
+            f"I started building {link(mtcode, 'MyType')} on top of {upstream}, an open-source Mac dictation app. Looking through the early commits, I found both of those little annoyances on the evening of June 4.",
+            f"我在 Mac 上找到了开源的 {upstream}，在它的基础上做了 {link(mtcode, 'MyType')}。翻了翻早期的提交记录，这两件小事还真是同一个晚上改的。")),
+        ("p", t(
+            f"At {link(launch, '9:58 p.m.')} I added a way to say a project name and launch Claude Code in its directory. At {link(wake, '10:20 p.m.')} I added automatic dictation. With the cursor in a text field, I could pause, gather my thoughts and start talking again without pressing a key.",
+            f"6 月 4 日晚上{link(launch, '九点五十八分')}，我提交了一段代码。说出项目名，电脑就能进到对应的目录里，启动 Claude Code。{link(wake, '十点二十分')}，我又提交了自动听写。光标留在输入框里，我停一停，想好了再开口，手可以一直搭在鼠标上。")),
+        ("p", t(
+            "I don’t always remember which project a conversation belongs to. I might just remember that a window looked idle while a command was still running in the background. These days I can use MyType’s agent shortcut, describe that symptom and pick the original Codex or Claude Code conversation from the matches. Then I can see the command for myself.",
+            "后来我发现，连项目名我也不一定记得。我可能只记得，昨天有个窗口看着没动，命令其实还在后台跑。现在我用 MyType 的 Agent 快捷键说出这个现象，就能从搜到的几条对话里选出当时那条，回到 Codex 或 Claude Code，亲眼看那条命令。")),
+        ("h2", t("What the keypress used to tell the computer", "原来，按一下键也在告诉电脑一件事")),
+        ("p", t(
+            "That keypress used to mean “I’m about to dictate.” Once I took it away, the computer had to guess. Early on I used the volume of the audio. Someone talking next to me could be just as loud as I was. So I added a camera to the decision. In focus mode, MyType now checks " + link(focus, "the sound against what it can see") + ", including my face and whether my mouth is moving.",
+            "按下快捷键，其实就是在告诉电脑“我要开始口述了”。把这一步省了，电脑就得自己猜。最早我让它听音量，可旁边的人说话，声音也能跟我一样大。于是我把摄像头用上了。现在开着聚焦听写，MyType 会" + link(focus, "把声音和画面对起来") + "，看看我在不在镜头里、嘴有没有动。")),
+        ("p", t(
+            "Even if the computer knows it’s me, there’s still a question. Who am I talking to? Try saying this with the cursor in a reply box.",
+            "可就算能确定是我在说话，电脑还得弄清楚，我在跟谁说话。比如我点进聊天框，一口气说了这么一句。")),
+        ("blockquote", t(
+            "“See you at three. Sorry, four. Does that sound too abrupt?”",
+            "“明天三点，不对，四点见。这样说会不会太生硬？”")),
+        ("p", t(
+            "I want my friend to see “See you at four.” I want the AI to answer the question. I’ve switched who I’m talking to without moving the cursor or even taking a breath.",
+            "我想写给朋友的只有“明天四点见”。后半句是问 AI 的。光标一直没动，我连气都没换，说话的对象已经换了。")),
+        ("p", t(
+            "I used that example in " + link(deskdive + "/pull/350", "DeskDive") + ", where I changed the instructions for the live model and added tests. In " + link(open_skydive + "/pull/766", "a proposal for Open Skydive") + " I also had the Mac check that the original text field and selection were still in place before inserting a draft. I want to be the one who presses Send.",
+            "为了解决这个问题，我给 " + link(deskdive + "/pull/350", "DeskDive") + " 改了实时模型的指令，补了测试。我还给 Open Skydive " + link(open_skydive + "/pull/766", "提了个改动") + "，让 Mac 在写入草稿之前核对一遍，确认输入框和选区都没变。至于发不发，最后那一下留给我。")),
+        ("h2", t("“Wait, change this line.”", "“等一下，改这行。”")),
+        ("p", t(
+            "Back in that coding window, suppose the AI is explaining how it plans to fix the problem. Halfway through, I see it’s looking at the wrong line. I move the pointer and cut in.",
+            "再回到昨天那个写代码的窗口。假设 AI 正跟我讲它准备怎么修，才讲到一半，我就看出来它找错地方了。我把鼠标挪过去，插了一句“等一下，改这行”。")),
+        ("p", t(
+            "Which line? The camera that helped tell whether I was speaking is facing me. The answer is on my screen, right under my pointer. I want the AI to see what I’m showing it at the instant I say “this.”",
+            "哪一行？刚才用来判断我有没有开口的摄像头朝着我，答案却在我眼前的屏幕上。AI 得看到我说“这行”的那一刻，鼠标指在什么地方。")),
+        ("p", t(
+            "Sometimes I want it to see the result of the edit, too. In " + link(open_skydive + "/pull/765", "Open Skydive") + " I added a way to share a second Mac window alongside the desktop. I can fill the screen with my editor and the AI can still see the preview behind it.",
+            "有时我还想让它看到改完的效果。我给 " + link(open_skydive + "/pull/765", "Open Skydive") + " 加了一个功能，可以把桌面和另一个选中的 Mac 窗口一起分享给 AI。这样，我把编辑器铺满屏幕，它还能看到被挡在后面的预览。")),
+        ("p", t(
+            "And what about “wait”? I already know something is wrong while the AI is still speaking. I want it to hear me then, stop the edit it was about to make and check the line I’m pointing at. By the time it finishes its explanation, the code may already have changed.",
+            "还有那句“等一下”。我听到一半就知道它会改错，当然希望它一边说也能一边听，及时停手，跟我确认新指的那行。真要等它把整段话讲完才轮到我开口，代码可能早就改完了。")),
+        ("p", t(
+            "That’s how I got to full-duplex multimodal interaction. I’m experimenting with two-way calls in MyType using MiniCPM-o. I’m still working out how to connect a spoken correction and a moving pointer to the task running in the background.",
+            "这就是我为什么开始研究全双工多模态交互。我已经在 MyType 里用 MiniCPM-o 做了双工通话实验。怎么把那句插话、当时的画面和后台正在执行的动作对上，让任务及时改道，还是我在研究的问题。")),
+        ("p", t(
+            "Once I’ve walked the AI through a fix, pointing out what to change and explaining why, I’d like to click once and turn that demonstration into a step-by-step guide someone else can follow.",
+            "再往前走一步，假如我已经这样带着 AI 改过一遍，指给它看哪里要动，又讲了为什么，那我能不能顺手点一下，就把这次演示整理成别人也能照着做的操作指南（SOP）？")),
+        ("p", t(
+            "What I liked about Typeless was the freedom to start a sentence before I knew how it would end. I’d like to keep that freedom once the AI has started working.",
+            "当初喜欢用 Typeless，是因为我可以先开口，说到一半再想明白。现在，即使 AI 已经动手了，我也想保留这点自由。")),
+    ], [
+        (mtcode, t("MyType on GitHub", "MyType 源码")),
+        (mytype + "/releases", t("Mac releases", "Mac 版本下载")),
+        (base + "#contributions", t("Open source contributions", "我的开源贡献")),
+    ])
     art(2,t('Research note','研究笔记'),t('Who should my personal agent introduce me to?','个人智能体该介绍我认识谁？'),[
     ('lead',t('I want an introduction to tell me something I could not learn by reading two résumés side by side. What could we actually start together?','我期待一次介绍能回答一个翻完两份简历也很难判断的问题。我们两个人，眼下能一起做成什么？')),
     ('h2',t('The same work can point in opposite directions','相同的经历，可能指向相反的意愿')),

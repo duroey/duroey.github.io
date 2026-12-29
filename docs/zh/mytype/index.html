@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MyType｜在 Mac 上用语音找回 Codex 和 Claude Code 会话 · duroey</title>
-<meta name="description" content="我为什么把 Mac 语音输入法做成了能找回 Codex、Claude Code 或 Antigravity 会话的工具。">
+<title>从 Typeless 到 MyType，再到全双工多模态｜duroey</title>
+<meta name="description" content="用上 Typeless 之后，我在 Type4Me 的基础上做了 Mac 语音输入法 MyType。从开口找回编程会话，到让 AI 边说边听、看懂我指的那行代码，我是怎么走到全双工多模态的？">
 <meta name="author" content="duroey">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
@@ -15,8 +15,8 @@
 <link rel="alternate" hreflang="x-default" href="https://duroey.github.io/mytype/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://duroey.github.io/zh/mytype/">
-<meta property="og:title" content="MyType｜在 Mac 上用语音找回 Codex 和 Claude Code 会话 · duroey">
-<meta property="og:description" content="我为什么把 Mac 语音输入法做成了能找回 Codex、Claude Code 或 Antigravity 会话的工具。">
+<meta property="og:title" content="从 Typeless 到 MyType，再到全双工多模态｜duroey">
+<meta property="og:description" content="用上 Typeless 之后，我在 Type4Me 的基础上做了 Mac 语音输入法 MyType。从开口找回编程会话，到让 AI 边说边听、看懂我指的那行代码，我是怎么走到全双工多模态的？">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="duroey">
 <meta property="og:image" content="https://duroey.github.io/assets/cover.png">
@@ -27,7 +27,7 @@
 <link rel="icon" type="image/jpeg" href="/assets/duroey.jpg">
 <link rel="preload" href="/assets/source-serif-4.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://duroey.github.io/zh/mytype/", "inLanguage": "zh-CN", "name": "MyType｜在 Mac 上用语音找回 Codex 和 Claude Code 会话 · duroey", "description": "我为什么把 Mac 语音输入法做成了能找回 Codex、Claude Code 或 Antigravity 会话的工具。", "author": {"@type": "Person", "@id": "https://duroey.github.io/#duroey", "name": "duroey", "url": "https://duroey.github.io/", "sameAs": ["https://github.com/duroey"], "email": "mailto:duroeyli@gmail.com", "image": "https://duroey.github.io/assets/duroey.jpg", "knowsAbout": ["Personal AI agents", "Full-duplex multimodal interaction", "Agent memory", "Human–AI collaboration", "macOS development"]}, "headline": "MyType｜在 Mac 上用语音找回 Codex 和 Claude Code 会话 · duroey", "mainEntityOfPage": "https://duroey.github.io/zh/mytype/", "image": "https://duroey.github.io/assets/cover.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://duroey.github.io/zh/mytype/", "inLanguage": "zh-CN", "name": "从 Typeless 到 MyType，再到全双工多模态｜duroey", "description": "用上 Typeless 之后，我在 Type4Me 的基础上做了 Mac 语音输入法 MyType。从开口找回编程会话，到让 AI 边说边听、看懂我指的那行代码，我是怎么走到全双工多模态的？", "author": {"@type": "Person", "@id": "https://duroey.github.io/#duroey", "name": "duroey", "url": "https://duroey.github.io/", "sameAs": ["https://github.com/duroey"], "email": "mailto:duroeyli@gmail.com", "image": "https://duroey.github.io/assets/duroey.jpg", "knowsAbout": ["Personal AI agents", "Full-duplex multimodal interaction", "Agent memory", "Human–AI collaboration", "macOS development"]}, "headline": "从 Typeless 到 MyType，再到全双工多模态｜duroey", "mainEntityOfPage": "https://duroey.github.io/zh/mytype/", "image": "https://duroey.github.io/assets/cover.png"}</script>
 </head>
 <body>
 <header class="masthead">
@@ -39,19 +39,30 @@
   </nav>
   <a class="language" href="/mytype/" lang="en">English</a>
 </header>
-<main><article><div class="eyebrow">项目笔记</div><h1>MyType，从输入法到语音工作台</h1>
-<p class="first">有时第一句话还没打完，我已经开始改它。等改满意，第二句话却忘了。我希望在手边的编辑器里开口，先把这一段想法完整说出来。</p>
-<p>我基于 <a href="https://github.com/joewongjc/type4me">Type4Me</a> 开发了 macOS 上的 MyType。它支持本地和云端语音识别。说完后，我可以保留原话，也可以让它润色或翻译。</p>
-<h2>同一句话，两种意图</h2>
-<blockquote>“帮我找一下昨天那个窗口看着没动、命令还在后台跑的任务。”</blockquote>
-<p>写下这句话时，我需要它原样出现在文章里。真在排查故障时，我想要的是昨天的窗口。所以我保留了两条快捷路径。听写把原话落到光标处，Agent 请求则检索候选会话，让我选中原始现场，回去核查。</p>
-<h2>在 Mac 上找回 Codex 或 Claude Code 会话</h2>
-<p>我会来回使用 Codex、Claude Code 和 Antigravity。共享收件箱把等待确认、仍在运行的工作放在一起。我可以交接上下文，也可以回到原会话看它到底执行了哪条命令、改了哪一行代码。</p>
-<h2>说话声还不够</h2>
-<p>我正在操作演示时，旁边也有人说话。只看音量，很难决定哪句话该进入编辑器。MyType 的聚焦听写结合了人脸、嘴部运动和声音。我也在用 MiniCPM-o 实验全双工通话。</p>
-<h2>接下来想做的实验</h2>
-<p>我想一边演示怎么核对两张表，一边指出要比较的列，选错时随时开口更正。智能体应该在执行中听到改口，及时调整动作，还允许我检查。最终，我希望边操作边讲，一键生成别人能照着执行的 SOP。把实时画面、纠正和流程生成连起来，仍是研究目标。</p>
-<div class="refs"><a href="https://github.com/duroey/MyType">GitHub 仓库</a><a href="https://github.com/duroey/MyType/releases">Mac 版本下载</a><a href="/zh/collaboration/">从记忆到协作</a></div></article></main>
+<main><article><div class="eyebrow">随笔 · MyType</div><h1>从 Typeless 到 MyType，再到全双工多模态</h1>
+<p class="first">我喜欢用 Typeless，有个很简单的理由。第一句话说错了也没关系。</p>
+<p>比如我想跟 AI 讲一个刚碰到的问题。刚才做了什么，试过哪几种办法，卡在哪一步，我脑子里大概是有的。可一动手打字，我就开始琢磨第一句该怎么写。删掉半句，换个说法，再读一遍。哎，刚才有个特别重要的细节，是什么来着？</p>
+<p>说话的时候，我可以从中间讲起，想起漏了什么就往回补。有时候讲到第三句，我才知道第一句该怎么说。语音输入法让我在原来的输入框里就能这么干。先把想法讲完，再收拾这一段话。</p>
+<h2>同一个晚上，我给输入法改了两处</h2>
+<p>说得多了，我发现自己还是老得伸手去够键盘。停下来想了一会儿，想好下一句，又得按一下快捷键。想让写代码的 AI 接着昨天的活儿干，开口之前，还得先翻出昨天那个项目，找对窗口。</p>
+<p>我在 Mac 上找到了开源的 <a href="https://github.com/joewongjc/type4me">Type4Me</a>，在它的基础上做了 <a href="https://github.com/duroey/MyType">MyType</a>。翻了翻早期的提交记录，这两件小事还真是同一个晚上改的。</p>
+<p>6 月 4 日晚上<a href="https://github.com/duroey/MyType/commit/d863516a3b7cbfe36adde0603716f317d1a4d399">九点五十八分</a>，我提交了一段代码。说出项目名，电脑就能进到对应的目录里，启动 Claude Code。<a href="https://github.com/duroey/MyType/commit/a1b89cbcad515819bb2871e69b3c53d776f32585">十点二十分</a>，我又提交了自动听写。光标留在输入框里，我停一停，想好了再开口，手可以一直搭在鼠标上。</p>
+<p>后来我发现，连项目名我也不一定记得。我可能只记得，昨天有个窗口看着没动，命令其实还在后台跑。现在我用 MyType 的 Agent 快捷键说出这个现象，就能从搜到的几条对话里选出当时那条，回到 Codex 或 Claude Code，亲眼看那条命令。</p>
+<h2>原来，按一下键也在告诉电脑一件事</h2>
+<p>按下快捷键，其实就是在告诉电脑“我要开始口述了”。把这一步省了，电脑就得自己猜。最早我让它听音量，可旁边的人说话，声音也能跟我一样大。于是我把摄像头用上了。现在开着聚焦听写，MyType 会<a href="https://github.com/duroey/MyType/commit/ca0fe7c055b5add6c07ab01ae8e8d9dc02851391">把声音和画面对起来</a>，看看我在不在镜头里、嘴有没有动。</p>
+<p>可就算能确定是我在说话，电脑还得弄清楚，我在跟谁说话。比如我点进聊天框，一口气说了这么一句。</p>
+<blockquote>“明天三点，不对，四点见。这样说会不会太生硬？”</blockquote>
+<p>我想写给朋友的只有“明天四点见”。后半句是问 AI 的。光标一直没动，我连气都没换，说话的对象已经换了。</p>
+<p>为了解决这个问题，我给 <a href="https://github.com/lymvista/DeskDive/pull/350">DeskDive</a> 改了实时模型的指令，补了测试。我还给 Open Skydive <a href="https://github.com/Anil-matcha/open-skydive/pull/766">提了个改动</a>，让 Mac 在写入草稿之前核对一遍，确认输入框和选区都没变。至于发不发，最后那一下留给我。</p>
+<h2>“等一下，改这行。”</h2>
+<p>再回到昨天那个写代码的窗口。假设 AI 正跟我讲它准备怎么修，才讲到一半，我就看出来它找错地方了。我把鼠标挪过去，插了一句“等一下，改这行”。</p>
+<p>哪一行？刚才用来判断我有没有开口的摄像头朝着我，答案却在我眼前的屏幕上。AI 得看到我说“这行”的那一刻，鼠标指在什么地方。</p>
+<p>有时我还想让它看到改完的效果。我给 <a href="https://github.com/Anil-matcha/open-skydive/pull/765">Open Skydive</a> 加了一个功能，可以把桌面和另一个选中的 Mac 窗口一起分享给 AI。这样，我把编辑器铺满屏幕，它还能看到被挡在后面的预览。</p>
+<p>还有那句“等一下”。我听到一半就知道它会改错，当然希望它一边说也能一边听，及时停手，跟我确认新指的那行。真要等它把整段话讲完才轮到我开口，代码可能早就改完了。</p>
+<p>这就是我为什么开始研究全双工多模态交互。我已经在 MyType 里用 MiniCPM-o 做了双工通话实验。怎么把那句插话、当时的画面和后台正在执行的动作对上，让任务及时改道，还是我在研究的问题。</p>
+<p>再往前走一步，假如我已经这样带着 AI 改过一遍，指给它看哪里要动，又讲了为什么，那我能不能顺手点一下，就把这次演示整理成别人也能照着做的操作指南（SOP）？</p>
+<p>当初喜欢用 Typeless，是因为我可以先开口，说到一半再想明白。现在，即使 AI 已经动手了，我也想保留这点自由。</p>
+<div class="refs"><a href="https://github.com/duroey/MyType">MyType 源码</a><a href="https://github.com/duroey/MyType/releases">Mac 版本下载</a><a href="/zh/#contributions">我的开源贡献</a></div></article></main>
 <footer id="contact">
   <a href="/zh/">duroey · 首页</a>
   <a href="https://github.com/duroey">GitHub</a>
